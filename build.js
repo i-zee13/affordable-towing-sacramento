@@ -1,0 +1,216 @@
+#!/usr/bin/env node
+const fs = require("fs");
+const path = require("path");
+
+const ROOT = __dirname;
+const SITE_URL = "https://affordabletowingsacramento.com";
+const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf-8");
+
+const headTpl = read("partials/head.html");
+const header = read("partials/header.html");
+const footer = read("partials/footer.html");
+
+const orgLd = {
+  "@context": "https://schema.org",
+  "@type": "TowingBusiness",
+  name: "Affordable Towing & Roadside Service",
+  url: SITE_URL,
+  telephone: ["+19165842874", "+19167109706"],
+  image: `${SITE_URL}/assets/images/atr-logo.jpg`,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "7000 Franklin Blvd Ste 195",
+    addressLocality: "Sacramento",
+    addressRegion: "CA",
+    addressCountry: "US",
+  },
+  openingHours: "Mo-Su 06:00-21:00",
+  areaServed: ["Elk Grove", "Sacramento", "Galt", "Natomas", "Davis"],
+  priceRange: "Free estimates",
+  paymentAccepted: "Cash, Credit Card, Debit Card, All major payment types",
+};
+
+const basePages = [
+  {
+    file: "home.html",
+    out: "index.html",
+    pageId: 28,
+    title: "Affordable Towing & Roadside Service | Sacramento CA",
+    description:
+      "Local towing and roadside help in Sacramento, Elk Grove, Galt, Natomas, and Davis. Car, motorcycle, EV, private, and light/medium duty towing. Free estimates. Hours 6 AM–9 PM.",
+    og_image: "assets/images/atr-hero-1.jpg",
+    preload: "assets/images/atr-hero-1.jpg",
+  },
+  {
+    file: "about-us.html",
+    out: "about-us.html",
+    pageId: 30,
+    title: "About Us | Affordable Towing Sacramento",
+    description:
+      "2 years serving Sacramento with flatbed towing and roadside assistance. Free estimates. Areas include Elk Grove, Galt, Natomas, Davis, and nearby.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "assets/images/atr-logo.jpg",
+  },
+  {
+    file: "services.html",
+    out: "services.html",
+    pageId: 32,
+    title: "Towing Services | Affordable Towing Sacramento",
+    description:
+      "Car towing, motorcycle towing, private towing, EV towing, light/medium duty truck towing, plus battery, jump start, fuel, tire change, and lockout.",
+    og_image: "assets/images/atr-medium-duty-van.jpg",
+    preload: "assets/images/atr-medium-duty-van.jpg",
+  },
+  {
+    file: "single-service.html",
+    out: "single-service.html",
+    pageId: 518,
+    title: "Car Towing | Affordable Towing Sacramento",
+    description: "Flatbed car towing in Sacramento and nearby cities. Free estimates. Call (916) 584-2874.",
+    og_image: "assets/images/atr-car-range-rover.jpg",
+    preload: "assets/images/atr-car-range-rover.jpg",
+  },
+  {
+    file: "contact.html",
+    out: "contact.html",
+    pageId: 36,
+    title: "Contact | Affordable Towing Sacramento",
+    description:
+      "Call (916) 584-2874 or (916) 710-9706. Hours 6:00 AM–9:00 PM. Free estimates. Sacramento, Elk Grove, Galt, Natomas, Davis.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "assets/images/atr-logo.jpg",
+  },
+  {
+    file: "page-404.html",
+    out: "page-404.html",
+    pageId: 565,
+    title: "Page Not Found | Affordable Towing",
+    description: "Page not found. Return to Affordable Towing homepage.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "",
+    robots: "noindex, follow",
+  },
+  {
+    file: "privacy-policy.html",
+    out: "privacy-policy.html",
+    pageId: 36,
+    title: "Privacy Policy | Affordable Towing Sacramento",
+    description:
+      "Privacy policy for Affordable Towing & Roadside Service in Sacramento, CA. How we collect and use customer information.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "",
+  },
+  {
+    file: "terms-of-use.html",
+    out: "terms-of-use.html",
+    pageId: 36,
+    title: "Terms of Use | Affordable Towing Sacramento",
+    description:
+      "Terms of use for Affordable Towing & Roadside Service website and towing services in Sacramento and nearby areas.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "",
+  },
+  {
+    file: "sitemap.html",
+    out: "sitemap.html",
+    pageId: 36,
+    title: "Sitemap | Affordable Towing Sacramento",
+    description:
+      "Sitemap for Affordable Towing & Roadside Service — home, about, services, contact, and legal pages.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "",
+  },
+];
+
+const serviceMeta = [
+  ["service-car-towing.html", "Car Towing", "atr-car-range-rover.jpg"],
+  ["service-motorcycle-towing.html", "Motorcycle Towing", "atr-motorcycle.jpg"],
+  ["service-private-towing.html", "Private Towing", "atr-truck-pickup.jpg"],
+  ["service-electric-vehicle-towing.html", "Electric Vehicle Towing", "atr-ev-tesla-y.jpg"],
+  ["service-light-medium-duty-towing.html", "Light & Medium Duty Truck Towing", "atr-medium-duty-van.jpg"],
+  ["service-roadside-assistance.html", "Roadside Assistance", "atr-hero-3.jpg"],
+].map(([file, title, img]) => ({
+  file,
+  out: file,
+  pageId: 518,
+  title: `${title} | Affordable Towing Sacramento`,
+  description: `${title} in Sacramento, Elk Grove, Galt, Natomas, and Davis. Free estimates. Hours 6 AM–9 PM. Call (916) 584-2874.`,
+  og_image: `assets/images/${img}`,
+  preload: `assets/images/${img}`,
+}));
+
+const PAGES = [...basePages, ...serviceMeta];
+
+if (!fs.existsSync(path.join(ROOT, "dist"))) fs.mkdirSync(path.join(ROOT, "dist"));
+fs.cpSync(path.join(ROOT, "assets"), path.join(ROOT, "dist", "assets"), { recursive: true });
+
+function fill(tpl, map) {
+  let out = tpl;
+  for (const [k, v] of Object.entries(map)) out = out.split(`{{${k}}}`).join(v == null ? "" : String(v));
+  return out;
+}
+
+for (const page of PAGES) {
+  const content = read(path.join("pages", page.file));
+  const canonical = `${SITE_URL}/${page.out === "index.html" ? "" : page.out}`;
+  const ogImageAbs = page.og_image.startsWith("http") ? page.og_image : `${SITE_URL}/${page.og_image}`;
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      orgLd,
+      {
+        "@type": "WebPage",
+        url: canonical,
+        name: page.title,
+        description: page.description,
+        primaryImageOfPage: { "@type": "ImageObject", url: ogImageAbs },
+      },
+    ],
+  });
+
+  let pageHead = fill(headTpl, {
+    title: page.title,
+    description: page.description,
+    canonical,
+    og_title: page.title,
+    og_description: page.description,
+    og_image: ogImageAbs,
+    json_ld: jsonLd,
+    preload_image: page.preload
+      ? `<link rel="preload" as="image" href="${page.preload}" fetchpriority="high">`
+      : "",
+  });
+  if (page.robots) {
+    pageHead = pageHead.replace('content="index, follow"', `content="${page.robots}"`);
+  }
+
+  const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+${pageHead}
+</head>
+<body class="wp-singular page-template-default page wp-theme-cartow theme-cartow header-sticky elementor-kit-7 elementor-page elementor-page-${page.pageId}">
+${header}
+${content}
+${footer}
+</body>
+</html>
+`;
+  fs.writeFileSync(path.join(ROOT, "dist", page.out), html);
+  console.log("Built dist/" + page.out);
+}
+
+const sitemapUrls = PAGES.filter((p) => p.out !== "page-404.html").map((p) => {
+  const loc = `${SITE_URL}/${p.out === "index.html" ? "" : p.out}`;
+  return `  <url>\n    <loc>${loc}</loc>\n  </url>`;
+});
+fs.writeFileSync(
+  path.join(ROOT, "dist", "sitemap.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`
+);
+console.log("Built dist/sitemap.xml");
+fs.writeFileSync(
+  path.join(ROOT, "dist", "robots.txt"),
+  `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`
+);
+console.log("Built dist/robots.txt");

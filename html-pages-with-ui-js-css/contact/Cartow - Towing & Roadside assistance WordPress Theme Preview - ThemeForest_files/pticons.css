@@ -1,0 +1,155 @@
+@font-face {
+  font-family: 'pticons';
+  src: url('../fonts/pticons.woff?ci6x92') format('woff');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="pticon-"], [class*=" pticon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'pticons' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pticon-arrow-top-2:before {
+  content: "\e943";
+}
+.pticon-arrow-down-2:before {
+  content: "\e942";
+}
+.pticon-arrow-left-2:before {
+  content: "\e941";
+}
+.pticon-arrow-right-2:before {
+  content: "\e940";
+}
+.pticon-ball-bearing:before {
+  content: "\e939";
+}
+.pticon-air-conditioner:before {
+  content: "\e938";
+}
+.pticon-water-tank:before {
+  content: "\e937";
+}
+.pticon-timing-belt:before {
+  content: "\e936";
+}
+.pticon-rim:before {
+  content: "\e935";
+}
+.pticon-crane-truck:before {
+  content: "\e934";
+}
+.pticon-car-engine:before {
+  content: "\e933";
+}
+.pticon-car-door:before {
+  content: "\e932";
+}
+.pticon-play:before {
+  content: "\e931";
+}
+.pticon-time:before {
+  content: "\e930";
+}
+.pticon-calendar:before {
+  content: "\e929";
+}
+.pticon-quote:before {
+  content: "\e928";
+}
+.pticon-plus-2:before {
+  content: "\e927";
+}
+.pticon-plus:before {
+  content: "\e926";
+}
+.pticon-pinterest:before {
+  content: "\e925";
+}
+.pticon-facebook:before {
+  content: "\e924";
+}
+.pticon-twitter:before {
+  content: "\e923";
+}
+.pticon-telegram:before {
+  content: "\e922";
+}
+.pticon-instagram:before {
+  content: "\e921";
+}
+.pticon-like-2:before {
+  content: "\e920";
+}
+.pticon-like:before {
+  content: "\e919";
+}
+.pticon-star-2:before {
+  content: "\e918";
+}
+.pticon-star:before {
+  content: "\e917";
+}
+.pticon-remove:before {
+  content: "\e916";
+}
+.pticon-add:before {
+  content: "\e915";
+}
+.pticon-checkmark:before {
+  content: "\e914";
+}
+.pticon-phone:before {
+  content: "\e913";
+}
+.pticon-envelope:before {
+  content: "\e912";
+}
+.pticon-location:before {
+  content: "\e911";
+}
+.pticon-share:before {
+  content: "\e910";
+}
+.pticon-search:before {
+  content: "\e909";
+}
+.pticon-bag:before {
+  content: "\e908";
+}
+.pticon-chevron-up:before {
+  content: "\e907";
+}
+.pticon-chevron-down:before {
+  content: "\e906";
+}
+.pticon-chevron-left:before {
+  content: "\e905";
+}
+.pticon-chevron-right:before {
+  content: "\e904";
+}
+.pticon-arrow-up:before {
+  content: "\e903";
+}
+.pticon-arrow-down:before {
+  content: "\e902";
+}
+.pticon-arrow-left:before {
+  content: "\e901";
+}
+.pticon-arrow-right:before {
+  content: "\e900";
+}
