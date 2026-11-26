@@ -1,0 +1,69 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install & build
+        env:
+          SITE_URL: https://towing.dottscale.com
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install sshpass
+        run: sudo apt-get update && sudo apt-get install -y sshpass
+
+      - name: Sync repo on server
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          REPO_DIR: ${{ secrets.REPO_DIR }}
+        run: |
+          export SSHPASS="$SSH_PASSWORD"
+          sshpass -e ssh -o StrictHostKeyChecking=no -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" bash -s <<EOF
+          set -e
+          mkdir -p "$(dirname "$REPO_DIR")"
+          if [ ! -d "$REPO_DIR/.git" ]; then
+            git clone https://github.com/i-zee13/affordable-towing-sacramento.git "$REPO_DIR"
+          fi
+          cd "$REPO_DIR"
+          git remote set-url origin https://github.com/i-zee13/affordable-towing-sacramento.git
+          git fetch origin main
+          git reset --hard origin/main
+          EOF
+
+      - name: Deploy dist to web root
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          WEB_ROOT: ${{ secrets.WEB_ROOT }}
+        run: |
+          export SSHPASS="$SSH_PASSWORD"
+          rsync -az --delete \
+            --exclude '.well-known' \
+            --exclude 'cgi-bin' \
+            -e "sshpass -e ssh -o StrictHostKeyChecking=no -p $SSH_PORT" \
+            dist/ "$SSH_USER@$SSH_HOST:$WEB_ROOT/"

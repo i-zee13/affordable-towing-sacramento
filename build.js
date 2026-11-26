@@ -1,10 +1,37 @@
 #!/usr/bin/env node
 const fs = require("fs");
 const path = require("path");
+const { execSync } = require("child_process");
 
 const ROOT = __dirname;
-const SITE_URL = "https://affordabletowingsacramento.com";
+
+try {
+  execSync("npx @tailwindcss/cli -i ./src/client.css -o ./assets/css/client.css --minify", {
+    cwd: ROOT,
+    stdio: "inherit",
+  });
+} catch (err) {
+  console.error("Tailwind build failed");
+  process.exit(1);
+}
+const SITE_URL = process.env.SITE_URL || "https://towing.dottscale.com";
 const read = (p) => fs.readFileSync(path.join(ROOT, p), "utf-8");
+
+function prettyPath(outFile) {
+  if (!outFile || outFile === "index.html") return "";
+  return outFile.replace(/\.html$/i, "");
+}
+
+function stripHtmlHrefs(html) {
+  return html.replace(/\b(href|action)=(["'])([^"']+)\2/g, (full, attr, quote, url) => {
+    if (/^(https?:|mailto:|tel:|#|\/\/|assets\/)/i.test(url)) return full;
+    if (!/\.html$/i.test(url)) return full;
+    let next = url.replace(/\.html$/i, "");
+    if (next === "index" || next === "/index") next = "/";
+    else if (!next.startsWith("/")) next = "/" + next;
+    return `${attr}=${quote}${next}${quote}`;
+  });
+}
 
 const headTpl = read("partials/head.html");
 const header = read("partials/header.html");
@@ -143,6 +170,7 @@ const PAGES = [...basePages, ...serviceMeta];
 
 if (!fs.existsSync(path.join(ROOT, "dist"))) fs.mkdirSync(path.join(ROOT, "dist"));
 fs.cpSync(path.join(ROOT, "assets"), path.join(ROOT, "dist", "assets"), { recursive: true });
+fs.copyFileSync(path.join(ROOT, "public", ".htaccess"), path.join(ROOT, "dist", ".htaccess"));
 
 function fill(tpl, map) {
   let out = tpl;
@@ -152,7 +180,8 @@ function fill(tpl, map) {
 
 for (const page of PAGES) {
   const content = read(path.join("pages", page.file));
-  const canonical = `${SITE_URL}/${page.out === "index.html" ? "" : page.out}`;
+  const slug = prettyPath(page.out);
+  const canonical = slug ? `${SITE_URL}/${slug}` : `${SITE_URL}/`;
   const ogImageAbs = page.og_image.startsWith("http") ? page.og_image : `${SITE_URL}/${page.og_image}`;
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -184,7 +213,7 @@ for (const page of PAGES) {
     pageHead = pageHead.replace('content="index, follow"', `content="${page.robots}"`);
   }
 
-  const html = `<!DOCTYPE html>
+  const html = stripHtmlHrefs(`<!DOCTYPE html>
 <html lang="en">
 <head>
 ${pageHead}
@@ -195,13 +224,14 @@ ${content}
 ${footer}
 </body>
 </html>
-`;
+`);
   fs.writeFileSync(path.join(ROOT, "dist", page.out), html);
   console.log("Built dist/" + page.out);
 }
 
 const sitemapUrls = PAGES.filter((p) => p.out !== "page-404.html").map((p) => {
-  const loc = `${SITE_URL}/${p.out === "index.html" ? "" : p.out}`;
+  const slug = prettyPath(p.out);
+  const loc = slug ? `${SITE_URL}/${slug}` : `${SITE_URL}/`;
   return `  <url>\n    <loc>${loc}</loc>\n  </url>`;
 });
 fs.writeFileSync(
@@ -214,3 +244,4 @@ fs.writeFileSync(
   `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`
 );
 console.log("Built dist/robots.txt");
+console.log("Copied dist/.htaccess");
