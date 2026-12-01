@@ -1022,8 +1022,25 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   background-color: #16181f !important;
 }
 .site-header .site-menu > ul > li {
-  align-self: center;
-  height: auto;
+  position: relative;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  align-self: center !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.site-header .site-menu > ul > li:not(:last-of-type)::after {
+  content: "|" !important;
+  position: absolute !important;
+  top: 50% !important;
+  right: -11px !important;
+  transform: translate(50%, -50%) !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  opacity: 0.25 !important;
+  pointer-events: none;
 }
 .site-header .site-menu .sub-menu.is-hovered a,
 .site-header .site-menu .sub-menu.is-hovered a:not(:hover) {
@@ -1160,15 +1177,20 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   height: auto !important;
   margin: 0 0 0 auto !important;
   padding: 0 !important;
-  gap: 8px 18px !important;
+  gap: 0 22px !important;
 }
 .elementor-73 .elementor-element-64f77cd .site-menu > ul > li > a {
   font-size: 14px !important;
-  line-height: 1.2 !important;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  padding-block: 0 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: auto !important;
+}
+.elementor-73 .elementor-element-64f77cd .site-menu > ul > li:not(:last-of-type)::after {
+  margin-left: 0 !important;
 }
 .elementor-73 .elementor-element-e52d6f2 {
   flex: 0 0 auto !important;
@@ -1177,6 +1199,7 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   display: inline-flex !important;
   align-items: center !important;
   margin: 0 !important;
+  line-height: 1 !important;
 }
 @media (min-width: 1025px) and (max-width: 1280px) {
   .elementor-73 .elementor-element-64f77cd .site-menu > ul,
@@ -1185,9 +1208,6 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   }
   .elementor-73 .elementor-element-64f77cd .site-menu > ul > li > a {
     font-size: 13px !important;
-  }
-  .elementor-73 .elementor-element-64f77cd .site-menu > ul > li:not(:last-of-type)::after {
-    margin-left: 12px !important;
   }
 }
 @media (max-width: 1024px) {
