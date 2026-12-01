@@ -644,31 +644,41 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   @apply mt-0;
 }
 
+.elementor-80 .elementor-element-c147c21 .elementor-heading-title,
+.elementor-80 .elementor-element-ff13331 .elementor-heading-title,
 .atr-footer-contact .elementor-heading-title {
   color: var(--color-atr-gold) !important;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+  margin: 0 !important;
 }
+.elementor-80 .elementor-element-c147c21 .elementor-heading-title::after,
+.elementor-80 .elementor-element-ff13331 .elementor-heading-title::after,
 .atr-footer-contact .elementor-heading-title::after {
   content: "";
   display: block;
   width: 42px;
   height: 3px;
-  margin-top: 10px;
+  margin-top: 8px;
+  margin-bottom: 0;
   background: var(--color-atr-gold);
 }
+.elementor-80 .elementor-element-c147c21 > .elementor-widget-container,
+.elementor-80 .elementor-element-ff13331 > .elementor-widget-container,
+.elementor-80 .elementor-element-7bc355e > .elementor-widget-container {
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+}
 .atr-contact-info {
-  @apply mt-4 flex flex-col gap-2.5;
+  @apply m-0 flex flex-col gap-2.5;
 }
-.atr-contact-phone {
-  @apply text-[22px] font-semibold leading-tight text-white no-underline;
-}
+.atr-contact-phone,
 .atr-contact-phone-alt {
-  @apply text-lg font-medium text-white/90;
+  @apply text-sm font-medium leading-normal text-white no-underline;
 }
 .atr-contact-email,
 .atr-contact-address {
-  @apply text-sm text-white/80 no-underline;
+  @apply text-sm font-medium text-white no-underline;
 }
 .atr-contact-email:hover,
 .atr-contact-address:hover,
