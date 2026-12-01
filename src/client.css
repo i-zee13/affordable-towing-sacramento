@@ -813,14 +813,38 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   color: #fff;
 }
 
-/* Nav menu → right (next to Call Now) on desktop */
+/* Nav row: logo left + menu + CTA on one line */
+.elementor-73 .elementor-element-aa852e5 {
+  --padding-inline-start: 15px !important;
+  --padding-inline-end: 15px !important;
+}
 .elementor-73 .elementor-element-d1af189 {
+  display: flex !important;
   width: 100% !important;
+  max-width: 100% !important;
+  flex-wrap: nowrap !important;
+  --flex-wrap: nowrap !important;
   justify-content: flex-start !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.elementor-73 .elementor-element-db6d8fb {
+  flex: 0 0 auto !important;
+  margin-inline-end: 0 !important;
+}
+.elementor-73 .elementor-element-db6d8fb > .elementor-widget-container {
+  margin: 0 !important;
+}
+.elementor-73 .elementor-element-db6d8fb .site-logo img {
+  max-width: 72px !important;
+  max-height: 52px !important;
+  width: auto !important;
 }
 .elementor-73 .elementor-element-64f77cd.elementor-element {
   --flex-grow: 1 !important;
-  margin-inline-start: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin-inline-start: 8px !important;
   margin-inline-end: 8px !important;
 }
 .elementor-73 .elementor-element-64f77cd .site-menu-wrap,
@@ -830,20 +854,51 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
 .elementor-73 .elementor-element-64f77cd .site-menu > ul,
 .elementor-73 .elementor-element-64f77cd .site-menu-inner {
   display: flex !important;
+  flex-wrap: nowrap !important;
   justify-content: flex-end !important;
+  align-items: center !important;
   width: 100%;
   margin-inline-start: auto;
+  gap: 8px 18px !important;
+}
+.elementor-73 .elementor-element-64f77cd .site-menu > ul > li > a {
+  font-size: 14px !important;
+  white-space: nowrap;
+}
+.elementor-73 .elementor-element-e52d6f2 {
+  flex: 0 0 auto !important;
+}
+.elementor-73 .elementor-element-e52d6f2 > .elementor-widget-container {
+  margin-left: 0 !important;
+}
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .elementor-73 .elementor-element-64f77cd .site-menu > ul,
+  .elementor-73 .elementor-element-64f77cd .site-menu-inner {
+    gap: 6px 12px !important;
+  }
+  .elementor-73 .elementor-element-64f77cd .site-menu > ul > li > a {
+    font-size: 13px !important;
+  }
+  .elementor-73 .elementor-element-64f77cd .site-menu > ul > li:not(:last-of-type)::after {
+    margin-left: 12px !important;
+  }
 }
 @media (max-width: 1024px) {
   .elementor-73 .elementor-element-d1af189 {
     display: flex !important;
     width: 100% !important;
     max-width: 100% !important;
+    flex-wrap: nowrap !important;
     justify-content: space-between !important;
     align-items: center !important;
   }
+  .elementor-73 .elementor-element-db6d8fb .site-logo img {
+    max-width: 64px !important;
+    max-height: 48px !important;
+  }
   .elementor-73 .elementor-element-64f77cd.elementor-element {
     --flex-grow: 0 !important;
+    flex: 0 0 auto !important;
     margin-inline-start: 0 !important;
     margin-inline-end: 0 !important;
   }
