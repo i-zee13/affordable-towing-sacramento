@@ -59,6 +59,9 @@
     e.preventDefault();
   });
 
+  var yearEl = document.getElementById("atr-footer-year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
   if (topBtn) {
     topBtn.addEventListener("click", function (e) {
       e.preventDefault();
