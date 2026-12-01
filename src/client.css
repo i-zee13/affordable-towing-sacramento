@@ -79,6 +79,30 @@
 .site-logo img {
   @apply max-h-14 w-auto object-contain;
 }
+.atr-text-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  text-decoration: none;
+  line-height: 1;
+}
+.atr-text-logo-main {
+  font-family: "Clash Display", sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-transform: uppercase;
+}
+.atr-text-logo-sub {
+  font-family: "Clash Display", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--color-atr-accent);
+  text-transform: uppercase;
+}
 
 .atr-areas {
   @apply mx-auto grid w-full max-w-none grid-cols-2 items-center gap-4 px-[15px] md:grid-cols-3 lg:grid-cols-6;
@@ -1056,6 +1080,12 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   max-height: 52px !important;
   width: auto !important;
 }
+.elementor-73 .elementor-element-db6d8fb .atr-text-logo-main {
+  font-size: 20px;
+}
+.elementor-73 .elementor-element-db6d8fb .atr-text-logo-sub {
+  font-size: 10px;
+}
 .elementor-73 .elementor-element-64f77cd.elementor-element {
   --flex-grow: 1 !important;
   flex: 1 1 auto !important;
@@ -1111,6 +1141,12 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   .elementor-73 .elementor-element-db6d8fb .site-logo img {
     max-width: 64px !important;
     max-height: 48px !important;
+  }
+  .elementor-73 .elementor-element-db6d8fb .atr-text-logo-main {
+    font-size: 18px;
+  }
+  .elementor-73 .elementor-element-db6d8fb .atr-text-logo-sub {
+    font-size: 9px;
   }
   .elementor-73 .elementor-element-64f77cd.elementor-element {
     --flex-grow: 0 !important;
