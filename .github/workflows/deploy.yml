@@ -33,6 +33,7 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y sshpass
 
       - name: Sync repo on server
+        continue-on-error: true
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -40,6 +41,12 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT }}
           REPO_DIR: ${{ secrets.REPO_DIR }}
         run: |
+          set -euo pipefail
+          : "${SSH_HOST:?missing SSH_HOST}"
+          : "${SSH_USER:?missing SSH_USER}"
+          : "${SSH_PASSWORD:?missing SSH_PASSWORD}"
+          : "${SSH_PORT:?missing SSH_PORT}"
+          : "${REPO_DIR:?missing REPO_DIR}"
           export SSHPASS="$SSH_PASSWORD"
           sshpass -e ssh -o StrictHostKeyChecking=no -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" bash -s <<EOF
           set -e
@@ -61,6 +68,12 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT }}
           WEB_ROOT: ${{ secrets.WEB_ROOT }}
         run: |
+          set -euo pipefail
+          : "${SSH_HOST:?missing SSH_HOST}"
+          : "${SSH_USER:?missing SSH_USER}"
+          : "${SSH_PASSWORD:?missing SSH_PASSWORD}"
+          : "${SSH_PORT:?missing SSH_PORT}"
+          : "${WEB_ROOT:?missing WEB_ROOT}"
           export SSHPASS="$SSH_PASSWORD"
           rsync -az --delete \
             --exclude '.well-known' \
