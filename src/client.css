@@ -849,32 +849,27 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
 }
 .atr-footer-legal-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
+  justify-content: center;
   width: 100%;
+  text-align: center;
 }
-.atr-footer-copy,
-.atr-footer-credit {
+.atr-footer-copy {
   margin: 0;
   color: rgba(255, 255, 255, 0.72);
   font-size: 12px;
   font-weight: 500;
   line-height: 1.45;
+  text-align: center;
 }
-.atr-footer-credit a {
+.atr-footer-copy a {
   color: inherit !important;
   text-decoration: none;
 }
-.atr-footer-credit a:hover {
+.atr-footer-copy a:hover {
   color: rgba(255, 255, 255, 0.95) !important;
 }
 @media (max-width: 767px) {
-  .atr-footer-legal-inner {
-    flex-direction: column;
-    align-items: flex-start;
-  }
   .elementor-80 .elementor-element-103efac > .elementor-widget-container {
     padding-right: 0 !important;
     max-width: none;
