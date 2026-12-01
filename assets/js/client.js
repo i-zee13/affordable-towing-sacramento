@@ -51,6 +51,102 @@
     });
   }
 
+  // Home FAQ form → mailto
+  document.querySelectorAll(".atr-home-form").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var data = new FormData(form);
+      var lines = [];
+      data.forEach(function (value, key) {
+        if (String(value).trim()) lines.push(key + ": " + value);
+      });
+      var subject = encodeURIComponent("Towing request from website");
+      var body = encodeURIComponent(lines.join("\n"));
+      window.location.href = "mailto:info@affordabletowingroadside.com?subject=" + subject + "&body=" + body;
+    });
+  });
+
+  // FAQ accordion: slow open/close, one at a time
+  (function initFaqAccordion() {
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var lists = document.querySelectorAll(".atr-faq-list");
+
+    function closeDetails(details, animate) {
+      var panel = details.querySelector(".atr-faq-answer");
+      if (!panel || !details.open) return Promise.resolve();
+      if (!animate || reduceMotion) {
+        details.removeAttribute("open");
+        panel.style.height = "0px";
+        details.classList.remove("is-animating");
+        return Promise.resolve();
+      }
+      return new Promise(function (resolve) {
+        details.classList.add("is-animating");
+        panel.style.height = panel.scrollHeight + "px";
+        panel.offsetHeight;
+        panel.style.height = "0px";
+        var onClose = function (ev) {
+          if (ev.propertyName !== "height") return;
+          panel.removeEventListener("transitionend", onClose);
+          details.removeAttribute("open");
+          details.classList.remove("is-animating");
+          resolve();
+        };
+        panel.addEventListener("transitionend", onClose);
+      });
+    }
+
+    function openDetails(details) {
+      var panel = details.querySelector(".atr-faq-answer");
+      if (!panel) return;
+      if (reduceMotion) {
+        details.setAttribute("open", "");
+        panel.style.height = "auto";
+        return;
+      }
+      details.classList.add("is-animating");
+      details.setAttribute("open", "");
+      panel.style.height = "0px";
+      panel.offsetHeight;
+      panel.style.height = panel.scrollHeight + "px";
+      var onOpen = function (ev) {
+        if (ev.propertyName !== "height") return;
+        panel.removeEventListener("transitionend", onOpen);
+        panel.style.height = "auto";
+        details.classList.remove("is-animating");
+      };
+      panel.addEventListener("transitionend", onOpen);
+    }
+
+    lists.forEach(function (list) {
+      var items = list.querySelectorAll("details");
+      items.forEach(function (details) {
+        var summary = details.querySelector("summary");
+        var panel = details.querySelector(".atr-faq-answer");
+        if (!summary || !panel) return;
+        // start closed (only one open allowed)
+        details.removeAttribute("open");
+        panel.style.height = "0px";
+
+        summary.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (details.classList.contains("is-animating")) return;
+          if (details.open) {
+            closeDetails(details, true);
+            return;
+          }
+          var closers = [];
+          items.forEach(function (other) {
+            if (other !== details && other.open) closers.push(closeDetails(other, true));
+          });
+          Promise.all(closers).then(function () {
+            openDetails(details);
+          });
+        });
+      });
+    });
+  })();
+
   // Scroll reveal / zoom effects
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return;

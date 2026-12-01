@@ -25,29 +25,30 @@ class PTServicesHandler extends elementorModules.frontend.handlers.Base {
     }
 
     const swiperOptions = {
-      slidesPerView: elementSettings.cols,
-      spaceBetween: 30,
+      slidesPerView: +elementSettings.cols || 3,
+      spaceBetween: +(elementSettings.gap || 20),
       loop: 'yes' === elementSettings.loop,
       autoplay: 'yes' === elementSettings.autoplay,
-      handleElementorBreakpoints: true,
+      watchOverflow: true,
+      handleElementorBreakpoints: true
     };
 
     swiperOptions.breakpoints = {};
 
     Object.keys(elementorBreakpoints).reverse().forEach((breakpointName) => {
       swiperOptions.breakpoints[elementorBreakpoints[breakpointName].value] = {
-        slidesPerView: +elementSettings['cols_' + breakpointName]
+        slidesPerView: +elementSettings['cols_' + breakpointName] || 1
       };
     });
 
-    if ( 'yes' === elementSettings.arrows ) {
+    if ('yes' === elementSettings.arrows) {
       swiperOptions.navigation = {
         nextEl: `.elementor-element-${this.getID()} .pt-swiper-button-next`,
         prevEl: `.elementor-element-${this.getID()} .pt-swiper-button-prev`
       };
     }
 
-    if ( 'yes' === elementSettings.dots ) {
+    if ('yes' === elementSettings.dots) {
       swiperOptions.pagination = {
         el: `.elementor-element-${this.getID()} .pt-swiper-pagination`,
         type: 'bullets',

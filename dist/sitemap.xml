@@ -25,10 +25,19 @@
     <loc>https://towing.dottscale.com/sitemap</loc>
   </url>
   <url>
-    <loc>https://towing.dottscale.com/service-car-towing</loc>
+    <loc>https://towing.dottscale.com/service-areas</loc>
   </url>
   <url>
-    <loc>https://towing.dottscale.com/service-motorcycle-towing</loc>
+    <loc>https://towing.dottscale.com/blogs</loc>
+  </url>
+  <url>
+    <loc>https://towing.dottscale.com/faq</loc>
+  </url>
+  <url>
+    <loc>https://towing.dottscale.com/motorcycle-towing</loc>
+  </url>
+  <url>
+    <loc>https://towing.dottscale.com/service-car-towing</loc>
   </url>
   <url>
     <loc>https://towing.dottscale.com/service-private-towing</loc>

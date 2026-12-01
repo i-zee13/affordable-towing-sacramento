@@ -40,15 +40,17 @@ const footer = read("partials/footer.html");
 const orgLd = {
   "@context": "https://schema.org",
   "@type": "TowingBusiness",
+  "@id": `${SITE_URL}/#organization`,
   name: "Affordable Towing & Roadside Service",
   url: SITE_URL,
   telephone: ["+19165842874", "+19167109706"],
   image: `${SITE_URL}/assets/images/atr-logo.jpg`,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "7000 Franklin Blvd Ste 195",
+    streetAddress: "7000 Franklin Blvd Unit 195",
     addressLocality: "Sacramento",
     addressRegion: "CA",
+    postalCode: "95823",
     addressCountry: "US",
   },
   openingHours: "Mo-Su 06:00-21:00",
@@ -147,11 +149,40 @@ const basePages = [
     og_image: "assets/images/atr-logo.jpg",
     preload: "",
   },
+  {
+    file: "service-areas.html",
+    out: "service-areas.html",
+    pageId: 36,
+    title: "Service Areas | Affordable Towing Sacramento",
+    description:
+      "Towing and roadside service areas: Sacramento, Elk Grove, Galt, Natomas, Davis, and nearby.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "",
+  },
+  {
+    file: "blogs.html",
+    out: "blogs.html",
+    pageId: 36,
+    title: "Blogs | Affordable Towing Sacramento",
+    description:
+      "Towing tips and roadside guides from Affordable Towing & Roadside Service in Sacramento.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "",
+  },
+  {
+    file: "faq.html",
+    out: "faq.html",
+    pageId: 36,
+    title: "FAQs | Affordable Towing Sacramento",
+    description:
+      "Frequently asked questions about towing, roadside assistance, hours, areas, and estimates in Sacramento.",
+    og_image: "assets/images/atr-logo.jpg",
+    preload: "",
+  },
 ];
 
 const serviceMeta = [
   ["service-car-towing.html", "Car Towing", "atr-car-range-rover.jpg"],
-  ["service-motorcycle-towing.html", "Motorcycle Towing", "atr-motorcycle.jpg"],
   ["service-private-towing.html", "Private Towing", "atr-truck-pickup.jpg"],
   ["service-electric-vehicle-towing.html", "Electric Vehicle Towing", "atr-ev-tesla-y.jpg"],
   ["service-light-medium-duty-towing.html", "Light & Medium Duty Truck Towing", "atr-medium-duty-van.jpg"],
@@ -166,7 +197,57 @@ const serviceMeta = [
   preload: `assets/images/${img}`,
 }));
 
-const PAGES = [...basePages, ...serviceMeta];
+const motorcyclePage = {
+  file: "service-motorcycle-towing.html",
+  out: "motorcycle-towing.html",
+  pageId: 518,
+  title: "Motorcycle Towing Sacramento, CA | Free Estimates",
+  description:
+    "Need motorcycle towing in Sacramento, CA? Contact Affordable Towing & Roadside Service for motorcycle towing and a free estimate.",
+  og_image: "assets/images/atr-motorcycle.jpg",
+  preload: "assets/images/atr-motorcycle.jpg",
+  serviceSchema: {
+    "@type": "Service",
+    name: "Motorcycle Towing Sacramento",
+    serviceType: "Motorcycle Towing",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: ["Sacramento", "Elk Grove", "Galt", "Natomas", "Davis"],
+    url: `${SITE_URL}/motorcycle-towing`,
+    description:
+      "Motorcycle towing in Sacramento, CA and nearby areas. Free estimates. Hours 6:00 AM–9:00 PM.",
+  },
+  faqSchema: {
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Do you provide motorcycle towing in Sacramento, CA?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We provide motorcycle towing in Sacramento and nearby service areas, including Elk Grove, Galt, Natomas, and Davis. Contact us to confirm availability for your location.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How much does motorcycle towing cost in Sacramento?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The cost depends on factors such as the motorcycle, pickup location, destination, and transportation requirements. Contact us for a free estimate. We do not publish fixed prices.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you offer free motorcycle towing estimates?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Contact us with your motorcycle and location details to request a free estimate.",
+        },
+      },
+    ],
+  },
+};
+
+const PAGES = [...basePages, motorcyclePage, ...serviceMeta];
 
 if (!fs.existsSync(path.join(ROOT, "dist"))) fs.mkdirSync(path.join(ROOT, "dist"));
 fs.cpSync(path.join(ROOT, "assets"), path.join(ROOT, "dist", "assets"), { recursive: true });
@@ -183,18 +264,37 @@ for (const page of PAGES) {
   const slug = prettyPath(page.out);
   const canonical = slug ? `${SITE_URL}/${slug}` : `${SITE_URL}/`;
   const ogImageAbs = page.og_image.startsWith("http") ? page.og_image : `${SITE_URL}/${page.og_image}`;
+  const graph = [
+    orgLd,
+    {
+      "@type": "WebPage",
+      url: canonical,
+      name: page.title,
+      description: page.description,
+      primaryImageOfPage: { "@type": "ImageObject", url: ogImageAbs },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          ...(slug
+            ? [
+                {
+                  "@type": "ListItem",
+                  position: 2,
+                  name: page.title.replace(/\s*\|.*$/, "").replace(/,.*/, ""),
+                  item: canonical,
+                },
+              ]
+            : []),
+        ],
+      },
+    },
+  ];
+  if (page.serviceSchema) graph.push(page.serviceSchema);
+  if (page.faqSchema) graph.push(page.faqSchema);
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
-    "@graph": [
-      orgLd,
-      {
-        "@type": "WebPage",
-        url: canonical,
-        name: page.title,
-        description: page.description,
-        primaryImageOfPage: { "@type": "ImageObject", url: ogImageAbs },
-      },
-    ],
+    "@graph": graph,
   });
 
   let pageHead = fill(headTpl, {
