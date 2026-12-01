@@ -53,6 +53,12 @@
   window.addEventListener("scroll", requestTick, { passive: true });
   onScroll();
 
+  document.addEventListener("click", function (e) {
+    var label = e.target.closest("a.atr-menu-label");
+    if (!label) return;
+    e.preventDefault();
+  });
+
   if (topBtn) {
     topBtn.addEventListener("click", function (e) {
       e.preventDefault();
