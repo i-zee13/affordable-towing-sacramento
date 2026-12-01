@@ -37,13 +37,19 @@
     <loc>https://towing.dottscale.com/motorcycle-towing</loc>
   </url>
   <url>
-    <loc>https://towing.dottscale.com/service-car-towing</loc>
+    <loc>https://towing.dottscale.com/medium-duty-towing</loc>
+  </url>
+  <url>
+    <loc>https://towing.dottscale.com/light-duty-towing</loc>
+  </url>
+  <url>
+    <loc>https://towing.dottscale.com/ev-towing</loc>
+  </url>
+  <url>
+    <loc>https://towing.dottscale.com/car-towing</loc>
   </url>
   <url>
     <loc>https://towing.dottscale.com/service-private-towing</loc>
-  </url>
-  <url>
-    <loc>https://towing.dottscale.com/service-electric-vehicle-towing</loc>
   </url>
   <url>
     <loc>https://towing.dottscale.com/service-light-medium-duty-towing</loc>

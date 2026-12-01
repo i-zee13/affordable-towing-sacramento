@@ -182,9 +182,7 @@ const basePages = [
 ];
 
 const serviceMeta = [
-  ["service-car-towing.html", "Car Towing", "atr-car-range-rover.jpg"],
   ["service-private-towing.html", "Private Towing", "atr-truck-pickup.jpg"],
-  ["service-electric-vehicle-towing.html", "Electric Vehicle Towing", "atr-ev-tesla-y.jpg"],
   ["service-light-medium-duty-towing.html", "Light & Medium Duty Truck Towing", "atr-medium-duty-van.jpg"],
   ["service-roadside-assistance.html", "Roadside Assistance", "atr-hero-3.jpg"],
 ].map(([file, title, img]) => ({
@@ -247,7 +245,239 @@ const motorcyclePage = {
   },
 };
 
-const PAGES = [...basePages, motorcyclePage, ...serviceMeta];
+const mediumDutyPage = {
+  file: "service-medium-duty-towing.html",
+  out: "medium-duty-towing.html",
+  pageId: 518,
+  title: "Medium-Duty Towing Sacramento, CA | Free Estimates",
+  description:
+    "Need medium-duty towing in Sacramento, CA? Contact Affordable Towing & Roadside Service to discuss your vehicle towing needs and request a free estimate.",
+  og_image: "assets/images/atr-medium-duty-van.jpg",
+  preload: "assets/images/atr-medium-duty-van.jpg",
+  serviceSchema: {
+    "@type": "Service",
+    name: "Medium Duty Towing Sacramento",
+    serviceType: "Medium-Duty Towing",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: ["Sacramento", "Elk Grove", "Galt", "Natomas", "Davis"],
+    url: `${SITE_URL}/medium-duty-towing`,
+    description:
+      "Medium-duty towing in Sacramento, CA and nearby areas. Free estimates. Hours 6:00 AM–9:00 PM.",
+  },
+  faqSchema: {
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is medium-duty towing?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Medium-duty towing generally involves transporting vehicles larger than standard passenger cars, such as eligible box trucks, delivery trucks, and certain utility vehicles.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you provide medium-duty towing in Sacramento, CA?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We offer medium-duty towing in Sacramento and nearby service areas, including Elk Grove, Galt, Natomas, and Davis. Contact us to confirm availability for your location and vehicle.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How much does medium-duty towing cost in Sacramento?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The cost depends on factors such as vehicle size, weight, pickup location, destination, and towing requirements. Contact us for a free estimate. We do not publish fixed prices.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you offer free medium-duty towing estimates?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Contact us with your vehicle and location details to request a free estimate.",
+        },
+      },
+    ],
+  },
+};
+
+const lightDutyPage = {
+  file: "service-light-duty-towing.html",
+  out: "light-duty-towing.html",
+  pageId: 518,
+  title: "Light-Duty Towing Sacramento, CA | Free Estimates",
+  description:
+    "Need light-duty towing in Sacramento, CA? Contact Affordable Towing & Roadside Service for light-duty vehicle towing and a free estimate.",
+  og_image: "assets/images/atr-car-range-rover.jpg",
+  preload: "assets/images/atr-car-range-rover.jpg",
+  serviceSchema: {
+    "@type": "Service",
+    name: "Light Duty Towing Sacramento",
+    serviceType: "Light-Duty Towing",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: ["Sacramento", "Elk Grove", "Galt", "Natomas", "Davis"],
+    url: `${SITE_URL}/light-duty-towing`,
+    description:
+      "Light-duty towing in Sacramento, CA and nearby areas. Free estimates. Hours 6:00 AM–9:00 PM.",
+  },
+  faqSchema: {
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "What is light-duty towing?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Light-duty towing generally involves transporting smaller vehicles such as passenger cars, SUVs, and eligible small pickup trucks.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you provide light-duty towing in Sacramento, CA?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We offer light-duty towing in Sacramento and nearby service areas, including Elk Grove, Galt, Natomas, and Davis. Contact us to confirm availability for your location.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How much does light-duty towing cost in Sacramento?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The cost depends on factors such as vehicle size, pickup location, destination, and towing requirements. Contact us for a free estimate. We do not publish fixed prices.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you offer free light-duty towing estimates?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Contact us with your vehicle and location details to request a free estimate.",
+        },
+      },
+    ],
+  },
+};
+
+const evTowingPage = {
+  file: "service-electric-vehicle-towing.html",
+  out: "ev-towing.html",
+  pageId: 518,
+  title: "EV Towing Sacramento, CA | Electric Vehicle Towing",
+  description:
+    "Need EV towing in Sacramento, CA? Contact Affordable Towing & Roadside Service to discuss your electric vehicle towing needs and request a free estimate.",
+  og_image: "assets/images/atr-ev-tesla-y.jpg",
+  preload: "assets/images/atr-ev-tesla-y.jpg",
+  serviceSchema: {
+    "@type": "Service",
+    name: "EV Towing Sacramento",
+    serviceType: "Electric Vehicle Towing",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: ["Sacramento", "Elk Grove", "Galt", "Natomas", "Davis"],
+    url: `${SITE_URL}/ev-towing`,
+    description:
+      "EV towing in Sacramento, CA and nearby areas. Free estimates. Hours 6:00 AM–9:00 PM.",
+  },
+  faqSchema: {
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Do you provide EV towing in Sacramento, CA?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We offer EV towing services in Sacramento and nearby service areas, including Elk Grove, Galt, Natomas, and Davis. Contact us to confirm availability for your location and vehicle.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How much does electric vehicle towing cost in Sacramento?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The cost depends on factors such as your vehicle, pickup location, destination, and transportation requirements. Contact us for a free estimate. We do not publish fixed prices.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can I request EV towing if my electric car runs out of charge?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. If your EV cannot continue because its battery is depleted, contact us to discuss transportation options.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you offer free EV towing estimates?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Contact us with your vehicle and location details to request a free estimate.",
+        },
+      },
+    ],
+  },
+};
+
+const carTowingPage = {
+  file: "service-car-towing.html",
+  out: "car-towing.html",
+  pageId: 518,
+  title: "Car Towing Sacramento, CA | Free Estimates",
+  description:
+    "Need car towing in Sacramento, CA? Contact Affordable Towing & Roadside Service for car towing and a free estimate. Call today.",
+  og_image: "assets/images/atr-flatbed-classic.jpg",
+  preload: "assets/images/atr-flatbed-classic.jpg",
+  serviceSchema: {
+    "@type": "Service",
+    name: "Car Towing Sacramento",
+    serviceType: "Car Towing",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: ["Sacramento", "Elk Grove", "Galt", "Natomas", "Davis"],
+    url: `${SITE_URL}/car-towing`,
+    description:
+      "Car towing in Sacramento, CA and nearby areas. Free estimates. Hours 6:00 AM–9:00 PM.",
+  },
+  faqSchema: {
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Do you provide car towing in Sacramento, CA?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We provide car towing in Sacramento and nearby service areas, including Elk Grove, Galt, Natomas, and Davis. Contact us to confirm availability for your location.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How much does car towing cost in Sacramento?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The cost depends on factors such as your vehicle, pickup location, destination, and towing requirements. Contact us for a free estimate. We do not publish fixed prices.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you offer free car towing estimates?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Contact us with your vehicle and location details to request a free estimate.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What are your car towing service hours?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Our operating hours are 6:00 AM to 9:00 PM.",
+        },
+      },
+    ],
+  },
+};
+
+const PAGES = [...basePages, motorcyclePage, mediumDutyPage, lightDutyPage, evTowingPage, carTowingPage, ...serviceMeta];
 
 if (!fs.existsSync(path.join(ROOT, "dist"))) fs.mkdirSync(path.join(ROOT, "dist"));
 fs.cpSync(path.join(ROOT, "assets"), path.join(ROOT, "dist", "assets"), { recursive: true });

@@ -17,6 +17,12 @@ RewriteRule ^ /%1 [R=301,L]
 # Old motorcycle service URL → SEO slug
 RewriteRule ^service-motorcycle-towing/?$ /motorcycle-towing [R=301,L]
 
+# Old EV service URL → SEO slug
+RewriteRule ^service-electric-vehicle-towing/?$ /ev-towing [R=301,L]
+
+# Old car service URL → SEO slug
+RewriteRule ^service-car-towing/?$ /car-towing [R=301,L]
+
 # Serve extensionless URLs as .html files
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f

@@ -83,6 +83,24 @@
   (function initFaqAccordion() {
     var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var lists = document.querySelectorAll(".atr-faq-list");
+    var DURATION = 780;
+
+    function afterHeight(panel, done) {
+      var finished = false;
+      var finish = function () {
+        if (finished) return;
+        finished = true;
+        panel.removeEventListener("transitionend", onEnd);
+        clearTimeout(timer);
+        done();
+      };
+      var onEnd = function (ev) {
+        if (ev.target !== panel || ev.propertyName !== "height") return;
+        finish();
+      };
+      panel.addEventListener("transitionend", onEnd);
+      var timer = setTimeout(finish, DURATION + 80);
+    }
 
     function closeDetails(details, animate) {
       var panel = details.querySelector(".atr-faq-answer");
@@ -95,49 +113,53 @@
       }
       return new Promise(function (resolve) {
         details.classList.add("is-animating");
-        panel.style.height = panel.scrollHeight + "px";
+        var start = panel.scrollHeight;
+        panel.style.height = start + "px";
         panel.offsetHeight;
-        panel.style.height = "0px";
-        var onClose = function (ev) {
-          if (ev.propertyName !== "height") return;
-          panel.removeEventListener("transitionend", onClose);
-          details.removeAttribute("open");
-          details.classList.remove("is-animating");
-          resolve();
-        };
-        panel.addEventListener("transitionend", onClose);
+        requestAnimationFrame(function () {
+          panel.style.height = "0px";
+          afterHeight(panel, function () {
+            details.removeAttribute("open");
+            details.classList.remove("is-animating");
+            resolve();
+          });
+        });
       });
     }
 
     function openDetails(details) {
       var panel = details.querySelector(".atr-faq-answer");
-      if (!panel) return;
+      if (!panel) return Promise.resolve();
       if (reduceMotion) {
         details.setAttribute("open", "");
         panel.style.height = "auto";
-        return;
+        return Promise.resolve();
       }
-      details.classList.add("is-animating");
-      details.setAttribute("open", "");
-      panel.style.height = "0px";
-      panel.offsetHeight;
-      panel.style.height = panel.scrollHeight + "px";
-      var onOpen = function (ev) {
-        if (ev.propertyName !== "height") return;
-        panel.removeEventListener("transitionend", onOpen);
-        panel.style.height = "auto";
-        details.classList.remove("is-animating");
-      };
-      panel.addEventListener("transitionend", onOpen);
+      return new Promise(function (resolve) {
+        details.classList.add("is-animating");
+        details.setAttribute("open", "");
+        panel.style.height = "0px";
+        panel.offsetHeight;
+        requestAnimationFrame(function () {
+          panel.style.height = panel.scrollHeight + "px";
+          afterHeight(panel, function () {
+            panel.style.height = "auto";
+            details.classList.remove("is-animating");
+            resolve();
+          });
+        });
+      });
     }
 
     lists.forEach(function (list) {
       var items = list.querySelectorAll("details");
+      var preferOpen = list.classList.contains("atr-faq-list-orange")
+        ? list.querySelector("details[open]") || items[0]
+        : null;
       items.forEach(function (details) {
         var summary = details.querySelector("summary");
         var panel = details.querySelector(".atr-faq-answer");
         if (!summary || !panel) return;
-        // start closed (only one open allowed)
         details.removeAttribute("open");
         panel.style.height = "0px";
 
@@ -157,6 +179,7 @@
           });
         });
       });
+      if (preferOpen) openDetails(preferOpen);
     });
   })();
 
@@ -204,6 +227,12 @@
     mark(el, "atr-reveal-right");
   });
 
+  document
+    .querySelectorAll(".atr-reveal, .atr-reveal-left, .atr-reveal-right, .atr-reveal-zoom")
+    .forEach(function (el) {
+      if (revealNodes.indexOf(el) === -1) revealNodes.push(el);
+    });
+
   if (!("IntersectionObserver" in window) || !revealNodes.length) {
     revealNodes.forEach(function (el) {
       el.classList.add("is-inview");
@@ -220,7 +249,7 @@
         }
       });
     },
-    { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+    { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
   );
 
   revealNodes.forEach(function (el) {
