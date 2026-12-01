@@ -73,6 +73,37 @@
     });
   }
 
+  var fab = document.getElementById("atr-fab");
+  var fabToggle = document.getElementById("atr-fab-toggle");
+  var fabMenu = document.getElementById("atr-fab-menu");
+  if (fab && fabToggle && fabMenu) {
+    var fabCloseTimer = 0;
+    function setFabOpen(open) {
+      window.clearTimeout(fabCloseTimer);
+      fabToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        fabMenu.hidden = false;
+        requestAnimationFrame(function () {
+          fab.classList.add("is-open");
+        });
+      } else {
+        fab.classList.remove("is-open");
+        fabCloseTimer = window.setTimeout(function () {
+          fabMenu.hidden = true;
+        }, 220);
+      }
+    }
+    fabToggle.addEventListener("click", function () {
+      setFabOpen(!fab.classList.contains("is-open"));
+    });
+    document.addEventListener("click", function (e) {
+      if (!fab.contains(e.target)) setFabOpen(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") setFabOpen(false);
+    });
+  }
+
   // Home FAQ form → mailto
   document.querySelectorAll(".atr-home-form").forEach(function (form) {
     form.addEventListener("submit", function (e) {
