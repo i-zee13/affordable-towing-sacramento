@@ -74,7 +74,9 @@ jobs:
           : "${SSH_PASSWORD:?missing SSH_PASSWORD}"
           : "${SSH_PORT:?missing SSH_PORT}"
           : "${WEB_ROOT:?missing WEB_ROOT}"
+          echo "Deploy target user=${SSH_USER} host=${SSH_HOST} port=${SSH_PORT} web_root=${WEB_ROOT}"
           export SSHPASS="$SSH_PASSWORD"
+          sshpass -e ssh -o StrictHostKeyChecking=no -p "$SSH_PORT" "$SSH_USER@$SSH_HOST" "mkdir -p '$WEB_ROOT' && test -d '$WEB_ROOT'"
           rsync -az --delete \
             --exclude '.well-known' \
             --exclude 'cgi-bin' \
