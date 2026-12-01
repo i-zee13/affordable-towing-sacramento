@@ -182,11 +182,16 @@ const basePages = [
 ];
 
 const serviceMeta = [
-  ["service-light-medium-duty-towing.html", "Light & Medium Duty Truck Towing", "atr-medium-duty-van.jpg"],
-  ["service-roadside-assistance.html", "Roadside Assistance", "atr-hero-3.jpg"],
-].map(([file, title, img]) => ({
+  ["service-light-medium-duty-towing.html", "Light & Medium Duty Truck Towing", "atr-medium-duty-van.jpg", "service-light-medium-duty-towing.html"],
+  ["service-roadside-assistance.html", "Roadside Assistance", "atr-hero-3.jpg", "service-roadside-assistance.html"],
+  ["service-battery-replacement.html", "Battery Replacement", "atr-equipment-forklift.jpg", "battery-replacement.html"],
+  ["service-jump-start-service.html", "Jump Start Service", "atr-equipment-forklift.jpg", "jump-start-service.html"],
+  ["service-fuel-delivery.html", "Fuel Delivery", "atr-equipment-forklift.jpg", "fuel-delivery.html"],
+  ["service-tire-change-service.html", "Tire Change Service", "atr-equipment-forklift.jpg", "tire-change-service.html"],
+  ["service-vehicle-lockout-assistance.html", "Vehicle Lockout Assistance", "atr-equipment-forklift.jpg", "vehicle-lockout-assistance.html"],
+].map(([file, title, img, out]) => ({
   file,
-  out: file,
+  out,
   pageId: 518,
   title: `${title} | Affordable Towing Sacramento`,
   description: `${title} in Sacramento, Elk Grove, Galt, Natomas, and Davis. Free estimates. Hours 6 AM–9 PM. Call (916) 584-2874.`,

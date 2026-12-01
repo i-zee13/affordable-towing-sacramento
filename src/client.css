@@ -750,58 +750,50 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   color: var(--color-atr-accent);
 }
 
-/* Header nav: L→R orange text fill + underline (no bg fill) */
+/* Header nav: L→R orange text fill + underline, no layout shift / no sibling fade */
 .site-header .site-menu > ul > li > a,
 .site-header .site-menu .sub-menu a {
   position: relative;
-  color: #fff !important;
-  background-image: linear-gradient(var(--color-atr-accent), var(--color-atr-accent)) !important;
-  background-size: 0% 100% !important;
+  opacity: 1 !important;
+  color: transparent !important;
+  background-image:
+    linear-gradient(var(--color-atr-accent), var(--color-atr-accent)),
+    linear-gradient(#fff, #fff) !important;
+  background-size: 0% 100%, 100% 100% !important;
   background-repeat: no-repeat !important;
-  background-position: left center !important;
+  background-position: left center, left center !important;
   -webkit-background-clip: text !important;
   background-clip: text !important;
-  -webkit-text-fill-color: #fff;
-  transition: background-size 0.45s cubic-bezier(0.22, 1, 0.36, 1) !important;
-}
-.site-header .site-menu > ul > li > a::before,
-.site-header .site-menu .sub-menu a::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 1px;
-  width: 0;
-  background: var(--color-atr-accent);
-  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
+  -webkit-text-fill-color: transparent !important;
+  box-shadow: inset 0 -1px 0 0 transparent;
+  transition:
+    background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 .site-header .site-menu > ul > li > a:hover,
 .site-header .site-menu .sub-menu a:hover,
 .site-header .site-menu > ul > .menu-item-has-children:hover > a {
-  background-size: 100% 100% !important;
-  -webkit-text-fill-color: transparent;
-}
-.site-header .site-menu > ul > li > a:hover::before,
-.site-header .site-menu .sub-menu a:hover::before,
-.site-header .site-menu > ul > .menu-item-has-children:hover > a::before {
-  width: 100%;
-}
-.site-header .site-menu > ul > .menu-item-has-children > a:hover::before,
-.site-header .site-menu > ul > .menu-item-has-children:hover > a::before {
-  width: calc(100% - 16px);
+  background-size: 100% 100%, 100% 100% !important;
+  box-shadow: inset 0 -1px 0 0 var(--color-atr-accent);
+  opacity: 1 !important;
 }
 .site-header .site-menu > ul > .menu-item-has-children > a::after,
 .site-header .site-menu > ul > .has-mega-menu > a::after {
-  -webkit-text-fill-color: #fff;
+  -webkit-text-fill-color: #fff !important;
   color: #fff !important;
+  background: none !important;
+  box-shadow: none !important;
 }
 .site-header .site-menu > ul > .menu-item-has-children:hover > a::after {
-  -webkit-text-fill-color: var(--color-atr-accent);
+  -webkit-text-fill-color: var(--color-atr-accent) !important;
   color: var(--color-atr-accent) !important;
 }
 .site-header .site-menu .sub-menu {
   background-color: #16181f !important;
+}
+.site-header .site-menu .sub-menu.is-hovered a,
+.site-header .site-menu .sub-menu.is-hovered a:not(:hover) {
+  opacity: 1 !important;
 }
 .site-header a.atr-menu-label {
   cursor: default;
