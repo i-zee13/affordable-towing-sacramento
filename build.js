@@ -66,7 +66,7 @@ const basePages = [
     pageId: 28,
     title: "Affordable Towing & Roadside Service | Sacramento CA",
     description:
-      "Local towing and roadside help in Sacramento, Elk Grove, Galt, Natomas, and Davis. Car, motorcycle, EV, private, and light/medium duty towing. Free estimates. Hours 6 AM–9 PM.",
+      "Local towing and roadside help in Sacramento, Elk Grove, Galt, Natomas, and Davis. Car, motorcycle, EV, light-duty and medium-duty towing. Free estimates. Hours 6 AM–9 PM.",
     og_image: "assets/images/atr-hero-1.jpg",
     preload: "assets/images/atr-hero-1.jpg",
   },
@@ -86,7 +86,7 @@ const basePages = [
     pageId: 32,
     title: "Towing Services | Affordable Towing Sacramento",
     description:
-      "Car towing, motorcycle towing, private towing, EV towing, light/medium duty truck towing, plus battery, jump start, fuel, tire change, and lockout.",
+      "Car towing, motorcycle towing, EV towing, light-duty and medium-duty towing, plus battery, jump start, fuel, tire change, and lockout.",
     og_image: "assets/images/atr-medium-duty-van.jpg",
     preload: "assets/images/atr-medium-duty-van.jpg",
   },
@@ -182,7 +182,6 @@ const basePages = [
 ];
 
 const serviceMeta = [
-  ["service-private-towing.html", "Private Towing", "atr-truck-pickup.jpg"],
   ["service-light-medium-duty-towing.html", "Light & Medium Duty Truck Towing", "atr-medium-duty-van.jpg"],
   ["service-roadside-assistance.html", "Roadside Assistance", "atr-hero-3.jpg"],
 ].map(([file, title, img]) => ({
