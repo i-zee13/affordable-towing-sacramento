@@ -362,10 +362,13 @@
   @apply -translate-y-[110%];
 }
 
+.scroll-top-button {
+  display: none !important;
+}
 .atr-fab {
   position: fixed;
   right: 1.5rem;
-  bottom: 1.5rem;
+  bottom: 6rem;
   z-index: 1000;
   display: flex;
   flex-direction: column-reverse;
