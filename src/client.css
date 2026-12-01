@@ -763,11 +763,11 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   line-height: 1.45;
 }
 .atr-footer-credit a {
-  color: rgba(255, 255, 255, 0.88);
+  color: inherit !important;
   text-decoration: none;
 }
 .atr-footer-credit a:hover {
-  color: var(--color-atr-accent);
+  color: rgba(255, 255, 255, 0.95) !important;
 }
 @media (max-width: 767px) {
   .atr-footer-legal-inner {
