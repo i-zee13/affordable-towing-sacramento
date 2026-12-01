@@ -997,6 +997,42 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
 .mobile-menu .sub-menu a {
   color: #fff;
 }
+.mobile-menu-wrap .mobile-menu-inner {
+  display: flex;
+  flex-direction: column;
+}
+.atr-mobile-menu-contact {
+  margin-top: auto;
+  padding: 28px 30px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid rgba(22, 24, 31, 0.08);
+}
+.atr-mobile-menu-contact a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #16181f;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.atr-mobile-menu-contact a i {
+  width: 18px;
+  color: var(--color-atr-accent);
+  font-size: 14px;
+  text-align: center;
+}
+.atr-mobile-menu-contact a:hover {
+  color: var(--color-atr-accent);
+}
+@media (max-width: 767px) {
+  .atr-mobile-menu-contact {
+    padding: 24px 22px 32px;
+  }
+}
 
 /* Nav row: logo left + menu + CTA on one line */
 .elementor-73 .elementor-element-aa852e5 {
