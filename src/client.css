@@ -749,8 +749,9 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
 .atr-header-social a:hover {
   color: var(--color-atr-accent);
 }
-/* Nav menu → right (next to Call Now) */
+/* Nav menu → right (next to Call Now) on desktop */
 .elementor-73 .elementor-element-d1af189 {
+  width: 100% !important;
   justify-content: flex-start !important;
 }
 .elementor-73 .elementor-element-64f77cd.elementor-element {
@@ -768,6 +769,26 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   justify-content: flex-end !important;
   width: 100%;
   margin-inline-start: auto;
+}
+@media (max-width: 1024px) {
+  .elementor-73 .elementor-element-d1af189 {
+    display: flex !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+  .elementor-73 .elementor-element-64f77cd.elementor-element {
+    --flex-grow: 0 !important;
+    margin-inline-start: 0 !important;
+    margin-inline-end: 0 !important;
+  }
+  .elementor-73 .elementor-element-64f77cd .site-menu-wrap {
+    width: auto !important;
+  }
+  .elementor-73 .elementor-element-db6d8fb > .elementor-widget-container {
+    margin-right: 0 !important;
+  }
 }
 
 /* Carousel nav: arrows + dots in one centered row (hero-like) */
