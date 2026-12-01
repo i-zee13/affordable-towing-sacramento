@@ -154,6 +154,18 @@
   @apply text-white/80;
 }
 
+/* Failsafe if JS is delayed — never leave the orange cube stuck forever */
+.site-preloader {
+  animation: atr-preloader-hide 0.01s linear 2.5s forwards;
+}
+@keyframes atr-preloader-hide {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
 .atr-service-hero {
   @apply relative flex min-h-[420px] items-end bg-cover bg-center px-[15px] pb-10 pt-[60px] text-white;
 }

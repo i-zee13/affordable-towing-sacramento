@@ -1,4 +1,17 @@
 (function () {
+  // Theme preloader waits on window.load; external assets can hang it.
+  function atrMarkLoaded() {
+    document.body.classList.add("loaded");
+  }
+  if (document.readyState === "complete") atrMarkLoaded();
+  else {
+    window.addEventListener("load", atrMarkLoaded);
+    document.addEventListener("DOMContentLoaded", function () {
+      setTimeout(atrMarkLoaded, 600);
+    });
+  }
+  setTimeout(atrMarkLoaded, 1800);
+
   var header = document.querySelector(".site-header");
   var topBtn = document.querySelector(".scroll-top-button");
   var lastY = window.scrollY || 0;
