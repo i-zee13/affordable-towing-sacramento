@@ -80,12 +80,17 @@
   @apply max-h-14 w-auto object-contain;
 }
 .atr-text-logo {
-  display: flex;
-  flex-direction: column;
+  display: flex !important;
+  flex-direction: column !important;
   align-items: flex-start;
-  gap: 1px;
+  gap: 2px;
   text-decoration: none;
   line-height: 1;
+}
+.atr-text-logo-main,
+.atr-text-logo-sub {
+  display: block;
+  width: 100%;
 }
 .atr-text-logo-main {
   font-family: "Clash Display", sans-serif;
@@ -102,6 +107,29 @@
   letter-spacing: 0.08em;
   color: var(--color-atr-accent);
   text-transform: uppercase;
+}
+.atr-mobile-menu-head {
+  position: relative;
+  height: auto !important;
+  min-height: 72px;
+  justify-content: flex-start;
+  padding-top: 18px !important;
+  padding-bottom: 18px !important;
+}
+.atr-text-logo--menu {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  align-items: center;
+  text-align: center;
+}
+.atr-text-logo--menu .atr-text-logo-main {
+  color: var(--color-atr-ink);
+  font-size: 18px;
+}
+.atr-text-logo--menu .atr-text-logo-sub {
+  font-size: 9px;
 }
 
 .atr-areas {
