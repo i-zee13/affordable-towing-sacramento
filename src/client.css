@@ -659,18 +659,28 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   display: block;
   width: 42px;
   height: 3px;
-  margin-top: 8px;
+  margin-top: 5px;
   margin-bottom: 0;
   background: var(--color-atr-gold);
 }
 .elementor-80 .elementor-element-c147c21 > .elementor-widget-container,
 .elementor-80 .elementor-element-ff13331 > .elementor-widget-container,
 .elementor-80 .elementor-element-7bc355e > .elementor-widget-container {
-  margin: 0 0 12px !important;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+}
+.elementor-80 .elementor-element-432a78d .pt-simple-links,
+.elementor-80 .elementor-element-475bff1 .pt-simple-links {
+  row-gap: 6px !important;
+}
+.elementor-80 .elementor-element-432a78d > .elementor-widget-container,
+.elementor-80 .elementor-element-475bff1 > .elementor-widget-container,
+.atr-footer-contact > .elementor-widget-container {
+  margin: 0 !important;
   padding: 0 !important;
 }
 .atr-contact-info {
-  @apply m-0 flex flex-col gap-2.5;
+  @apply m-0 flex flex-col gap-1.5;
 }
 .atr-contact-phone,
 .atr-contact-phone-alt {
