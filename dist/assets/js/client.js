@@ -13,7 +13,6 @@
   setTimeout(atrMarkLoaded, 1800);
 
   var header = document.querySelector(".site-header");
-  var topBtn = document.querySelector(".scroll-top-button");
   var lastY = window.scrollY || 0;
   var ticking = false;
 
@@ -33,10 +32,6 @@
       } else {
         header.classList.add("header-hidden");
       }
-    }
-
-    if (topBtn) {
-      topBtn.classList.toggle("is-visible", y > 400);
     }
 
     lastY = y;
@@ -61,17 +56,6 @@
 
   var yearEl = document.getElementById("atr-footer-year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
-
-  if (topBtn) {
-    topBtn.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (typeof yprmScrollTop === "function") {
-        yprmScrollTop();
-      } else {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-    });
-  }
 
   var fab = document.getElementById("atr-fab");
   var fabToggle = document.getElementById("atr-fab-toggle");
