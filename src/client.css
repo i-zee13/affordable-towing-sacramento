@@ -2498,6 +2498,30 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   }
 }
 
+.atr-about-service-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+.atr-about-service-head .pt-heading-title {
+  margin: 0 !important;
+}
+.atr-about-stat {
+  margin: 0 0 8px;
+  font-family: "Clash Display", sans-serif;
+  font-size: clamp(4.5rem, 10vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--color-atr-accent);
+}
+.atr-about-experience .atr-svc-copy .pt-heading-title {
+  margin-top: 0 !important;
+}
+
 @media (max-width: 767px) {
   .atr-svc-page {
     --atr-svc-gutter: clamp(20px, 5vw, 48px);

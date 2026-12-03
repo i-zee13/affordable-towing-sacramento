@@ -74,11 +74,72 @@ const basePages = [
     file: "about-us.html",
     out: "about-us.html",
     pageId: 30,
-    title: "About Us | Affordable Towing Sacramento",
+    title: "About Us | Affordable Towing & Roadside Service Sacramento",
     description:
-      "2 years serving Sacramento with flatbed towing and roadside assistance. Free estimates. Areas include Elk Grove, Galt, Natomas, Davis, and nearby.",
-    og_image: "assets/images/atr-logo.jpg",
-    preload: "assets/images/atr-logo.jpg",
+      "Learn about Affordable Towing & Roadside Service in Sacramento, CA. Discover our towing and roadside assistance services, operating hours, and service areas.",
+    og_image: "assets/images/atr-flatbed-classic.jpg",
+    preload: "assets/images/atr-flatbed-classic.jpg",
+    faqSchema: {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "Where is Affordable Towing & Roadside Service located?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Our business is located at 7000 Franklin Blvd Unit 195, Sacramento, CA 95823, USA.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How long have you been providing towing and roadside services?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We have two years of experience in the towing and roadside service field.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What services do you offer?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We offer car towing, motorcycle towing, EV towing, light-duty towing, medium-duty towing, battery replacement assistance, jump starts, fuel delivery, tire changes, and vehicle lockout assistance.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Which areas do you serve?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Our primary service areas include Sacramento, Elk Grove, Galt, Natomas, Davis, and surrounding communities.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are your operating hours?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Our operating hours are 6:00 AM to 9:00 PM.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you provide free estimates?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Contact us with your vehicle details, location, and service requirements to request a free estimate.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Which payment methods do you accept?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We accept all types of payment methods.",
+          },
+        },
+      ],
+    },
   },
   {
     file: "services.html",
@@ -582,7 +643,7 @@ for (const page of PAGES) {
   const graph = [
     orgLd,
     {
-      "@type": "WebPage",
+      "@type": page.file === "about-us.html" ? "AboutPage" : "WebPage",
       url: canonical,
       name: page.title,
       description: page.description,
