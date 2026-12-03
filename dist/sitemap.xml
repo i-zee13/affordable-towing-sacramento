@@ -52,9 +52,6 @@
     <loc>https://towing.dottscale.com/roadside-assistance</loc>
   </url>
   <url>
-    <loc>https://towing.dottscale.com/service-light-medium-duty-towing</loc>
-  </url>
-  <url>
     <loc>https://towing.dottscale.com/battery-replacement</loc>
   </url>
   <url>
@@ -62,6 +59,9 @@
   </url>
   <url>
     <loc>https://towing.dottscale.com/fuel-delivery</loc>
+  </url>
+  <url>
+    <loc>https://towing.dottscale.com/service-light-medium-duty-towing</loc>
   </url>
   <url>
     <loc>https://towing.dottscale.com/tire-change-service</loc>

@@ -25,6 +25,9 @@ RewriteRule ^service-car-towing/?$ /car-towing [R=301,L]
 
 # Old roadside URL → SEO slug
 RewriteRule ^service-roadside-assistance/?$ /roadside-assistance [R=301,L]
+RewriteRule ^service-battery-replacement/?$ /battery-replacement [R=301,L]
+RewriteRule ^service-jump-start-service/?$ /jump-start-service [R=301,L]
+RewriteRule ^service-fuel-delivery/?$ /fuel-delivery [R=301,L]
 
 # Removed private towing → light-duty
 RewriteRule ^service-private-towing/?$ /light-duty-towing [R=301,L]

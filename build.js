@@ -298,16 +298,98 @@ const basePages = [
     title: "FAQs | Affordable Towing Sacramento",
     description:
       "Frequently asked questions about towing, roadside assistance, hours, areas, and estimates in Sacramento.",
-    og_image: "assets/images/atr-logo.jpg",
-    preload: "",
+    og_image: "assets/images/atr-hero-2.jpg",
+    preload: "assets/images/atr-hero-2.jpg",
+    faqSchema: {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "What areas do you cover?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We serve Sacramento, Elk Grove, Galt, Natomas, Davis, and nearby areas.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are your hours?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We are available 6:00 AM – 9:00 PM, seven days a week.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you give free estimates?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Call or message us with your location and vehicle details for a free estimate before we dispatch.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What services do you offer?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Car towing, motorcycle towing, EV towing, light-duty and medium-duty towing, plus roadside help like jump starts, fuel delivery, tire changes, and lockouts.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How do I get an appointment or request a tow?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Call (916) 584-2874 or (916) 710-9706, email info@affordabletowingroadside.com, or use our contact form. Share your pickup location, destination, and vehicle type.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What is your towing process?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You call or book → we confirm location and quote → a truck is dispatched → we secure your vehicle on a flatbed when needed → we deliver to your shop, home, or destination.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What about delivery and follow-up?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We drop off where you request and confirm the job is complete. If you need another tow or roadside call later the same day, just contact us again.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can you tow electric vehicles?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Contact us with your electric vehicle's make, model, and location so we can discuss transportation options.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Where are you located?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "7000 Franklin Blvd Unit 195, Sacramento, CA 95823.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What payment types do you accept?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We believe in free estimates and accept cash plus major payment types discussed when you book.",
+          },
+        },
+      ],
+    },
   },
 ];
 
 const serviceMeta = [
   ["service-light-medium-duty-towing.html", "Light & Medium Duty Truck Towing", "atr-medium-duty-van.jpg", "service-light-medium-duty-towing.html"],
-  ["service-battery-replacement.html", "Battery Replacement", "atr-equipment-forklift.jpg", "battery-replacement.html"],
-  ["service-jump-start-service.html", "Jump Start Service", "atr-equipment-forklift.jpg", "jump-start-service.html"],
-  ["service-fuel-delivery.html", "Fuel Delivery", "atr-equipment-forklift.jpg", "fuel-delivery.html"],
   ["service-tire-change-service.html", "Tire Change Service", "atr-equipment-forklift.jpg", "tire-change-service.html"],
   ["service-vehicle-lockout-assistance.html", "Vehicle Lockout Assistance", "atr-equipment-forklift.jpg", "vehicle-lockout-assistance.html"],
 ].map(([file, title, img, out]) => ({
@@ -319,6 +401,98 @@ const serviceMeta = [
   og_image: `assets/images/${img}`,
   preload: `assets/images/${img}`,
 }));
+
+function roadsideSvcPage({ file, out, title, description, img, name, serviceType, urlPath, faqs }) {
+  return {
+    file,
+    out,
+    pageId: 518,
+    title,
+    description,
+    og_image: `assets/images/${img}`,
+    preload: `assets/images/${img}`,
+    serviceSchema: {
+      "@type": "Service",
+      name,
+      serviceType,
+      provider: { "@id": `${SITE_URL}/#organization` },
+      areaServed: ["Sacramento", "Elk Grove", "Galt", "Natomas", "Davis"],
+      url: `${SITE_URL}/${urlPath}`,
+      description,
+    },
+    faqSchema: {
+      "@type": "FAQPage",
+      mainEntity: faqs.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  };
+}
+
+const batteryPage = roadsideSvcPage({
+  file: "service-battery-replacement.html",
+  out: "battery-replacement.html",
+  title: "Car Battery Replacement Sacramento, CA | Free Estimates",
+  description:
+    "Need car battery replacement in Sacramento, CA? Contact Affordable Towing & Roadside Service for roadside battery assistance and a free estimate.",
+  img: "atr-equipment-forklift.jpg",
+  name: "Car Battery Replacement Sacramento",
+  serviceType: "Car Battery Replacement",
+  urlPath: "battery-replacement",
+  faqs: [
+    ["Do you provide car battery replacement in Sacramento, CA?", "Yes. We offer car battery replacement assistance in Sacramento and nearby service areas, including Elk Grove, Galt, Natomas, and Davis. Contact us to confirm availability for your location."],
+    ["How much does car battery replacement cost in Sacramento?", "The cost depends on your vehicle, battery requirements, and service location. Contact us for a free estimate. We do not publish fixed prices."],
+    ["How do I know if my car battery needs replacement?", "Common signs include slow engine cranking, clicking sounds when starting, dim dashboard lights, and repeated starting problems. These symptoms can have other causes, so the battery condition should be checked."],
+    ["Can a dead car battery be jump-started instead of replaced?", "Sometimes. If the battery is discharged but still functional, a jump start may help. If the battery is damaged or unable to hold a charge, replacement may be necessary."],
+    ["What information should I provide when requesting battery assistance?", "Please share your vehicle's make, model, current location, and the symptoms you're experiencing. This helps us understand your requirements."],
+    ["Which areas do you cover for battery replacement assistance?", "We serve Sacramento, Elk Grove, Galt, Natomas, Davis, and surrounding areas. Contact us to confirm service availability."],
+    ["How can I request battery replacement assistance?", "Call us at (916) 584-2874 or (916) 710-9706 to discuss your battery problem and request a free estimate."],
+  ],
+});
+
+const jumpPage = roadsideSvcPage({
+  file: "service-jump-start-service.html",
+  out: "jump-start-service.html",
+  title: "Jump Start Service Sacramento, CA | Free Estimates",
+  description:
+    "Need a jump start in Sacramento, CA? Contact Affordable Towing & Roadside Service for vehicle jump start assistance and a free estimate.",
+  img: "atr-hero-3.jpg",
+  name: "Jump Start Service Sacramento",
+  serviceType: "Jump Start Service",
+  urlPath: "jump-start-service",
+  faqs: [
+    ["Do you provide jump start service in Sacramento, CA?", "Yes. We provide jump start assistance in Sacramento, Elk Grove, Galt, Natomas, Davis, and surrounding areas. Contact us to confirm availability for your location."],
+    ["How much does a car jump start cost in Sacramento?", "The cost depends on your vehicle, location, and service requirements. Contact us for a free estimate. We do not publish fixed prices."],
+    ["Can a jump start fix a completely dead car battery?", "A jump start may help if the battery is discharged but still functional. A damaged or failing battery may require replacement instead."],
+    ["Why won't my car start even though the lights are working?", "A vehicle may have enough battery power to operate lights but not enough to start the engine. Other electrical or mechanical issues can also cause starting problems."],
+    ["What information should I provide when requesting a jump start?", "Provide your current location, vehicle make and model, and a brief description of the starting problem."],
+    ["Can I request jump start assistance at my home or parking lot?", "Contact us with your exact location and vehicle details to discuss service availability."],
+    ["How can I request a jump start?", "Call (916) 584-2874 or (916) 710-9706 to discuss your vehicle's issue and request a free estimate."],
+  ],
+});
+
+const fuelPage = roadsideSvcPage({
+  file: "service-fuel-delivery.html",
+  out: "fuel-delivery.html",
+  title: "Fuel Delivery Sacramento, CA | Roadside Assistance",
+  description:
+    "Run out of gas in Sacramento, CA? Contact Affordable Towing & Roadside Service for roadside fuel delivery assistance and a free estimate.",
+  img: "atr-hero-1.jpg",
+  name: "Fuel Delivery Sacramento",
+  serviceType: "Fuel Delivery",
+  urlPath: "fuel-delivery",
+  faqs: [
+    ["Do you provide fuel delivery in Sacramento, CA?", "Yes. We provide roadside fuel delivery assistance in Sacramento, Elk Grove, Galt, Natomas, Davis, and surrounding areas. Contact us to confirm availability for your location."],
+    ["How much does roadside fuel delivery cost in Sacramento?", "The cost depends on your location and fuel delivery requirements. Contact us for a free estimate. We do not publish fixed prices."],
+    ["What should I do if my car runs out of gas?", "If it is safe to do so, move your vehicle away from moving traffic and switch on your hazard lights. Contact us and provide your exact location and vehicle details."],
+    ["What information do I need to provide when requesting fuel delivery?", "Share your current location, vehicle make and model, and the type of fuel your vehicle requires."],
+    ["Can I request fuel delivery if my car is parked at home or in a parking lot?", "Contact us with your location and requirements to discuss service availability."],
+    ["Which areas do you cover for fuel delivery?", "We serve Sacramento, Elk Grove, Galt, Natomas, Davis, and surrounding areas. Contact us to confirm availability."],
+    ["How can I request roadside fuel delivery?", "Call (916) 584-2874 or (916) 710-9706 to discuss your situation and request a free estimate."],
+  ],
+});
 
 const roadsidePage = {
   file: "service-roadside-assistance.html",
@@ -684,7 +858,19 @@ const carTowingPage = {
   },
 };
 
-const PAGES = [...basePages, motorcyclePage, mediumDutyPage, lightDutyPage, evTowingPage, carTowingPage, roadsidePage, ...serviceMeta];
+const PAGES = [
+  ...basePages,
+  motorcyclePage,
+  mediumDutyPage,
+  lightDutyPage,
+  evTowingPage,
+  carTowingPage,
+  roadsidePage,
+  batteryPage,
+  jumpPage,
+  fuelPage,
+  ...serviceMeta,
+];
 
 if (!fs.existsSync(path.join(ROOT, "dist"))) fs.mkdirSync(path.join(ROOT, "dist"));
 fs.cpSync(path.join(ROOT, "assets"), path.join(ROOT, "dist", "assets"), { recursive: true });
