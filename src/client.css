@@ -1185,11 +1185,11 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   object-fit: contain !important;
 }
 .elementor-73 .elementor-element-64f77cd.elementor-element {
-  --flex-grow: 1 !important;
-  flex: 1 1 auto !important;
+  --flex-grow: 0 !important;
+  flex: 0 1 auto !important;
   min-width: 0 !important;
-  margin-inline-start: 8px !important;
-  margin-inline-end: 8px !important;
+  margin-inline-start: auto !important;
+  margin-inline-end: 18px !important;
 }
 .elementor-73 .elementor-element-e52d6f2 {
   flex: 0 0 auto !important;
@@ -1203,9 +1203,10 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
 @media (min-width: 1025px) {
   .elementor-73 .elementor-element-64f77cd .site-menu-wrap,
   .elementor-73 .elementor-element-64f77cd .site-menu {
-    width: 100%;
+    width: auto;
     display: flex;
     align-items: center;
+    justify-content: flex-end;
   }
   .elementor-73 .elementor-element-64f77cd .site-menu > ul,
   .elementor-73 .elementor-element-64f77cd .site-menu-inner {
@@ -1213,9 +1214,9 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
     flex-wrap: nowrap !important;
     justify-content: flex-end !important;
     align-items: center !important;
-    width: 100%;
+    width: auto !important;
     height: auto !important;
-    margin: 0 0 0 auto !important;
+    margin: 0 !important;
     padding: 0 !important;
     gap: 0 22px !important;
   }
