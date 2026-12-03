@@ -88,7 +88,7 @@
     });
   }
 
-  // Home FAQ form → mailto
+  // Contact / estimate forms → mailto
   document.querySelectorAll(".atr-home-form").forEach(function (form) {
     form.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -99,6 +99,8 @@
       });
       var subject = encodeURIComponent("Towing request from website");
       var body = encodeURIComponent(lines.join("\n"));
+      var success = form.querySelector(".atr-contact-form-success");
+      if (success) success.hidden = false;
       window.location.href = "mailto:info@affordabletowingroadside.com?subject=" + subject + "&body=" + body;
     });
   });

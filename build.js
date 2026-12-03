@@ -164,11 +164,72 @@ const basePages = [
     file: "contact.html",
     out: "contact.html",
     pageId: 36,
-    title: "Contact | Affordable Towing Sacramento",
+    title: "Contact Affordable Towing & Roadside Service | Sacramento",
     description:
-      "Call (916) 584-2874 or (916) 710-9706. Hours 6:00 AM–9:00 PM. Free estimates. Sacramento, Elk Grove, Galt, Natomas, Davis.",
-    og_image: "assets/images/atr-logo.jpg",
-    preload: "assets/images/atr-logo.jpg",
+      "Contact Affordable Towing & Roadside Service in Sacramento, CA. Call for towing, roadside assistance, or a free estimate.",
+    og_image: "assets/images/atr-hero-1.jpg",
+    preload: "assets/images/atr-hero-1.jpg",
+    faqSchema: {
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How can I contact Affordable Towing & Roadside Service?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "You can call us at (916) 584-2874 or (916) 710-9706 to discuss your towing or roadside assistance needs.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What are your operating hours?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Our operating hours are 6:00 AM to 9:00 PM.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you provide free estimates?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Contact us with your vehicle details, location, and service requirements to request a free estimate.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Which areas do you serve?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We serve Sacramento, Elk Grove, Galt, Natomas, Davis, and surrounding areas.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What towing and roadside services do you offer?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Our services include car towing, motorcycle towing, EV towing, light-duty towing, medium-duty towing, battery replacement, jump starts, fuel delivery, tire changes, and vehicle lockout assistance.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Where is your business located?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Our business address is 7000 Franklin Blvd Unit 195, Sacramento, CA 95823, USA.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Which payment methods do you accept?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "We accept all types of payment methods.",
+          },
+        },
+      ],
+    },
   },
   {
     file: "page-404.html",
@@ -643,7 +704,12 @@ for (const page of PAGES) {
   const graph = [
     orgLd,
     {
-      "@type": page.file === "about-us.html" ? "AboutPage" : "WebPage",
+      "@type":
+        page.file === "about-us.html"
+          ? "AboutPage"
+          : page.file === "contact.html"
+            ? "ContactPage"
+            : "WebPage",
       url: canonical,
       name: page.title,
       description: page.description,
