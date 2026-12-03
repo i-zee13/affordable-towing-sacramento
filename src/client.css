@@ -373,12 +373,18 @@ body:not(.elementor-page-28) .elementor-73 .elementor-element-aa852e5.e-con-boxe
 .atr-fab {
   position: fixed;
   right: 1.5rem;
-  bottom: 1.5rem;
+  bottom: 2.35rem;
   z-index: 1000;
   display: flex;
   flex-direction: column-reverse;
   align-items: center;
   gap: 12px;
+}
+@media (max-width: 767px) {
+  .atr-fab {
+    right: 1.15rem;
+    bottom: 2.75rem;
+  }
 }
 .atr-fab-main {
   position: relative;
@@ -1272,8 +1278,12 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
     align-items: center !important;
   }
   .elementor-73 .elementor-element-db6d8fb .site-logo img {
-    max-width: 190px !important;
-    max-height: 48px !important;
+    max-width: 230px !important;
+    max-height: 58px !important;
+  }
+  .elementor-73 .elementor-element-e52d6f2 .pt-button {
+    padding: 6px 10px !important;
+    font-size: 12px !important;
   }
   .elementor-73 .elementor-element-64f77cd.elementor-element {
     --flex-grow: 0 !important;
