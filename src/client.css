@@ -1269,6 +1269,15 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
   }
 }
 @media (max-width: 1024px) {
+  .elementor-73 .elementor-element-aa852e5 {
+    --padding-inline-start: 1px !important;
+    --padding-inline-end: 1px !important;
+  }
+  .elementor-73 .elementor-element-aa852e5 > .e-con-inner,
+  body .elementor-73 .elementor-element-aa852e5.e-con-boxed > .e-con-inner,
+  body:not(.elementor-page-28) .elementor-73 .elementor-element-aa852e5.e-con-boxed > .e-con-inner {
+    padding-inline: 1px !important;
+  }
   .elementor-73 .elementor-element-d1af189 {
     display: flex !important;
     width: 100% !important;
@@ -1276,10 +1285,11 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
     flex-wrap: nowrap !important;
     justify-content: space-between !important;
     align-items: center !important;
+    gap: 6px !important;
   }
   .elementor-73 .elementor-element-db6d8fb .site-logo img {
-    max-width: 230px !important;
-    max-height: 58px !important;
+    max-width: 200px !important;
+    max-height: 50px !important;
   }
   .elementor-73 .elementor-element-e52d6f2 .pt-button {
     padding: 6px 10px !important;
