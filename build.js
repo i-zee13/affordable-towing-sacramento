@@ -183,7 +183,6 @@ const basePages = [
 
 const serviceMeta = [
   ["service-light-medium-duty-towing.html", "Light & Medium Duty Truck Towing", "atr-medium-duty-van.jpg", "service-light-medium-duty-towing.html"],
-  ["service-roadside-assistance.html", "Roadside Assistance", "atr-hero-3.jpg", "service-roadside-assistance.html"],
   ["service-battery-replacement.html", "Battery Replacement", "atr-equipment-forklift.jpg", "battery-replacement.html"],
   ["service-jump-start-service.html", "Jump Start Service", "atr-equipment-forklift.jpg", "jump-start-service.html"],
   ["service-fuel-delivery.html", "Fuel Delivery", "atr-equipment-forklift.jpg", "fuel-delivery.html"],
@@ -198,6 +197,88 @@ const serviceMeta = [
   og_image: `assets/images/${img}`,
   preload: `assets/images/${img}`,
 }));
+
+const roadsidePage = {
+  file: "service-roadside-assistance.html",
+  out: "roadside-assistance.html",
+  pageId: 518,
+  title: "Roadside Assistance Sacramento, CA | Free Estimates",
+  description:
+    "Need roadside assistance in Sacramento, CA? Get help with jump starts, battery replacement, fuel delivery, tire changes, and vehicle lockouts. Call for a free estimate.",
+  og_image: "assets/images/atr-hero-3.jpg",
+  preload: "assets/images/atr-hero-3.jpg",
+  serviceSchema: {
+    "@type": "Service",
+    name: "Roadside Assistance Sacramento",
+    serviceType: "Roadside Assistance",
+    provider: { "@id": `${SITE_URL}/#organization` },
+    areaServed: ["Sacramento", "Elk Grove", "Galt", "Natomas", "Davis"],
+    url: `${SITE_URL}/roadside-assistance`,
+    description:
+      "Roadside assistance in Sacramento, CA and nearby areas including jump starts, battery replacement, fuel delivery, tire changes, and lockouts. Free estimates. Hours 6:00 AM–9:00 PM.",
+  },
+  faqSchema: {
+    "@type": "FAQPage",
+    mainEntity: [
+      {
+        "@type": "Question",
+        name: "Do you provide roadside assistance in Sacramento, CA?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We provide roadside assistance in Sacramento and nearby service areas, including Elk Grove, Galt, Natomas, and Davis. Contact us to confirm availability for your location.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What roadside assistance services do you offer?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Our roadside assistance services include battery replacement, jump starts, fuel delivery, tire changes, and vehicle lockout assistance.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How much does roadside assistance cost in Sacramento?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "The cost depends on the type of assistance required, your location, and vehicle details. Contact us for a free estimate. We do not publish fixed prices.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Do you offer jump start services?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. We provide jump start assistance for drivers experiencing vehicle battery problems. Contact us to discuss your vehicle and location.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "Can I request fuel delivery if my car runs out of gas?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Yes. Contact us to discuss fuel delivery assistance at your location.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What are your roadside assistance operating hours?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Our operating hours are 6:00 AM to 9:00 PM.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "How can I request roadside assistance?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Call us at (916) 584-2874 or (916) 710-9706. Explain your vehicle problem and location to request a free estimate.",
+        },
+      },
+    ],
+  },
+};
 
 const motorcyclePage = {
   file: "service-motorcycle-towing.html",
@@ -481,7 +562,7 @@ const carTowingPage = {
   },
 };
 
-const PAGES = [...basePages, motorcyclePage, mediumDutyPage, lightDutyPage, evTowingPage, carTowingPage, ...serviceMeta];
+const PAGES = [...basePages, motorcyclePage, mediumDutyPage, lightDutyPage, evTowingPage, carTowingPage, roadsidePage, ...serviceMeta];
 
 if (!fs.existsSync(path.join(ROOT, "dist"))) fs.mkdirSync(path.join(ROOT, "dist"));
 fs.cpSync(path.join(ROOT, "assets"), path.join(ROOT, "dist", "assets"), { recursive: true });

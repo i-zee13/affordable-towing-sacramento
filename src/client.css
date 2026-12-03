@@ -360,7 +360,7 @@
 .atr-fab {
   position: fixed;
   right: 1.5rem;
-  bottom: 6rem;
+  bottom: 1.5rem;
   z-index: 1000;
   display: flex;
   flex-direction: column-reverse;
@@ -1786,8 +1786,8 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
 }
 .atr-svc-hero-shade {
   background:
-    linear-gradient(105deg, rgba(14, 16, 22, 0.92) 0%, rgba(14, 16, 22, 0.72) 42%, rgba(14, 16, 22, 0.28) 100%),
-    linear-gradient(0deg, rgba(14, 16, 22, 0.78) 0%, rgba(14, 16, 22, 0.15) 55%, transparent 100%);
+    linear-gradient(105deg, rgba(10, 12, 18, 0.94) 0%, rgba(10, 12, 18, 0.78) 40%, rgba(10, 12, 18, 0.42) 100%),
+    linear-gradient(0deg, rgba(10, 12, 18, 0.82) 0%, rgba(10, 12, 18, 0.28) 52%, rgba(10, 12, 18, 0.18) 100%);
 }
 .atr-svc-hero-inner {
   @apply relative z-[1] w-full pb-12 pt-28 text-left md:pb-16 md:pt-36;
