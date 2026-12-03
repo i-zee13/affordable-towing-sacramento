@@ -29,8 +29,10 @@
   --padding-inline-end: 0px !important;
 }
 
-/* Header container — centered content width */
-.elementor-73 .elementor-element-aa852e5 > .e-con-inner {
+/* Header container — centered content width (all pages; beats full-width overrides) */
+.elementor-73 .elementor-element-aa852e5 > .e-con-inner,
+body .elementor-73 .elementor-element-aa852e5.e-con-boxed > .e-con-inner,
+body:not(.elementor-page-28) .elementor-73 .elementor-element-aa852e5.e-con-boxed > .e-con-inner {
   max-width: 1240px !important;
   width: 100% !important;
   margin-inline: auto !important;
