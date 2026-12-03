@@ -1270,32 +1270,50 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
 }
 @media (max-width: 1024px) {
   .elementor-73 .elementor-element-aa852e5 {
-    --padding-inline-start: 1px !important;
-    --padding-inline-end: 1px !important;
+    --padding-inline-start: 2px !important;
+    --padding-inline-end: 2px !important;
   }
   .elementor-73 .elementor-element-aa852e5 > .e-con-inner,
   body .elementor-73 .elementor-element-aa852e5.e-con-boxed > .e-con-inner,
   body:not(.elementor-page-28) .elementor-73 .elementor-element-aa852e5.e-con-boxed > .e-con-inner {
-    padding-inline: 1px !important;
+    padding-inline: 2px !important;
   }
   .elementor-73 .elementor-element-d1af189 {
     display: flex !important;
     width: 100% !important;
     max-width: 100% !important;
     flex-wrap: nowrap !important;
-    justify-content: space-between !important;
+    justify-content: flex-start !important;
     align-items: center !important;
-    gap: 6px !important;
+    gap: 8px !important;
+  }
+  .elementor-73 .elementor-element-db6d8fb {
+    order: 1 !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
   }
   .elementor-73 .elementor-element-db6d8fb .site-logo img {
     max-width: 200px !important;
     max-height: 50px !important;
+  }
+  .elementor-73 .elementor-element-db6d8fb > .elementor-widget-container {
+    margin: 0 !important;
+  }
+  .elementor-73 .elementor-element-e52d6f2 {
+    order: 2 !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+  }
+  .elementor-73 .elementor-element-e52d6f2 > .elementor-widget-container {
+    margin: 0 !important;
   }
   .elementor-73 .elementor-element-e52d6f2 .pt-button {
     padding: 6px 10px !important;
     font-size: 12px !important;
   }
   .elementor-73 .elementor-element-64f77cd.elementor-element {
+    order: 3 !important;
     --flex-grow: 0 !important;
     flex: 0 0 auto !important;
     margin-inline-start: 0 !important;
@@ -1314,9 +1332,6 @@ body:not(.elementor-page-28) .e-con-boxed > .e-con-inner {
     display: flex !important;
     align-items: center !important;
     justify-content: center !important;
-  }
-  .elementor-73 .elementor-element-db6d8fb > .elementor-widget-container {
-    margin-right: 0 !important;
   }
 }
 
