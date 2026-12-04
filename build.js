@@ -37,6 +37,105 @@ const headTpl = read("partials/head.html");
 const header = read("partials/header.html");
 const footer = read("partials/footer.html");
 
+function cssLinks(files) {
+  return files.map((f) => `<link rel="stylesheet" href="assets/css/${f}">`).join("\n");
+}
+function jsTags(files) {
+  return files.map((f) => `<script src="assets/js/${f}" defer></script>`).join("\n");
+}
+
+const CORE_CSS = [
+  "styles.css",
+  "frontend-lite.min.css",
+  "post-7.css",
+  "style.css",
+  "pticons.css",
+  "main.css",
+  "animations.min.css",
+  "post-73.css",
+  "post-80.css",
+  "widget-icon-list.min.css",
+  "client.css",
+];
+
+const CORE_JS = ["jquery.min.js", "scripts.js"];
+
+const HOME_ELEMENTOR_BOOT = `<script>
+window.elementorFrontendConfig={"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"Mobile Portrait","value":767,"default_value":767,"direction":"max","is_enabled":true},"tablet":{"label":"Tablet Portrait","value":1024,"default_value":1024,"direction":"max","is_enabled":true}}},"version":"3.20.1","is_static":false,"experimentalFeatures":{"e_optimized_assets_loading":true,"e_optimized_css_loading":true,"container":true,"e_swiper_latest":true},"urls":{"assets":"/assets/"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"]},"post":{"id":28,"title":"Home","excerpt":"","featuredImage":false}};
+</script>
+<script src="assets/js/webpack.runtime.min.js" defer></script>
+<script src="assets/js/frontend-modules.min.js" defer></script>
+<script src="assets/js/waypoints.min.js" defer></script>
+<script src="assets/js/frontend.min.js" defer></script>
+<script src="assets/js/swiper.min.js" defer></script>
+<script src="assets/js/slider.js" defer></script>
+<script src="assets/js/services.js" defer></script>
+<script src="assets/js/icon-box.js" defer></script>
+<script src="assets/js/jquery-numerator.min.js" defer></script>
+<script src="assets/js/testimonials.js" defer></script>
+<script src="assets/js/progress-bar.js" defer></script>
+<script src="assets/js/brands.js" defer></script>`;
+
+const ASSET_PROFILES = {
+  home: {
+    css: [
+      ...CORE_CSS,
+      "swiper.min.css",
+      "elementor-pro-frontend-lite.min.css",
+      "post-28.css",
+      "post-26.css",
+      "post-30.css",
+      "post-30-home.css",
+      "widgets.css",
+      "widget-icon-box.min.css",
+    ],
+    js: [...CORE_JS],
+    jsExtra: HOME_ELEMENTOR_BOOT,
+  },
+  services: {
+    css: [...CORE_CSS, "post-32.css", "widgets.css"],
+    js: [...CORE_JS],
+  },
+  service: {
+    css: [...CORE_CSS, "post-518.css"],
+    js: [...CORE_JS],
+  },
+  content: {
+    css: [...CORE_CSS, "post-36.css", "post-30.css"],
+    js: [...CORE_JS],
+  },
+  simple: {
+    css: [...CORE_CSS],
+    js: [...CORE_JS],
+  },
+};
+
+function resolveAssets(page) {
+  const profile = page.assets || inferAssets(page.file);
+  const pack = ASSET_PROFILES[profile] || ASSET_PROFILES.simple;
+  return {
+    profile,
+    page_css: cssLinks(pack.css),
+    page_js: `${jsTags(pack.js)}\n${pack.jsExtra || ""}`,
+  };
+}
+
+function inferAssets(file) {
+  if (file === "home.html") return "home";
+  if (file === "services.html" || file === "single-service.html") return "services";
+  if (
+    file === "about-us.html" ||
+    file === "contact.html" ||
+    file === "faq.html" ||
+    file === "service-areas.html" ||
+    file === "blogs.html"
+  ) {
+    return "content";
+  }
+  if (file.startsWith("service-")) return "service";
+  return "simple";
+}
+
 const orgLd = {
   "@context": "https://schema.org",
   "@type": "TowingBusiness",
@@ -925,6 +1024,7 @@ for (const page of PAGES) {
     "@graph": graph,
   });
 
+  const assets = resolveAssets(page);
   let pageHead = fill(headTpl, {
     title: page.title,
     description: page.description,
@@ -936,10 +1036,15 @@ for (const page of PAGES) {
     preload_image: page.preload
       ? `<link rel="preload" as="image" href="${page.preload}" fetchpriority="high">`
       : "",
+    page_css: assets.page_css,
   });
   if (page.robots) {
     pageHead = pageHead.replace('content="index, follow"', `content="${page.robots}"`);
   }
+
+  const pageFooter = fill(footer, {
+    page_js: assets.page_js,
+  });
 
   const html = stripHtmlHrefs(`<!DOCTYPE html>
 <html lang="en">
@@ -949,12 +1054,12 @@ ${pageHead}
 <body class="wp-singular page-template-default page wp-theme-cartow theme-cartow header-sticky elementor-kit-7 elementor-page elementor-page-${page.pageId}">
 ${header}
 ${content}
-${footer}
+${pageFooter}
 </body>
 </html>
 `);
   fs.writeFileSync(path.join(ROOT, "dist", page.out), html);
-  console.log("Built dist/" + page.out);
+  console.log(`Built dist/${page.out} [${assets.profile}]`);
 }
 
 const sitemapUrls = PAGES.filter((p) => p.out !== "page-404.html").map((p) => {
