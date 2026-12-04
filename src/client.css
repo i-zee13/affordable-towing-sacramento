@@ -81,6 +81,17 @@ body:not(.elementor-page-28) .elementor-73 .elementor-element-aa852e5.e-con-boxe
 .site-logo img {
   @apply max-h-14 w-auto object-contain;
 }
+
+/* Home blog overlay cards — readable caption plate */
+.blog-style-overlay .entry-caption {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 55%, transparent 100%) !important;
+}
+.blog-style-overlay .entry-title a,
+.blog-style-overlay .entry-excerpt,
+.blog-style-overlay .entry-meta {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
 .elementor-80 .elementor-element-cfdc621 .site-logo img {
   max-width: 260px !important;
   max-height: 72px !important;

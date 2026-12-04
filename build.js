@@ -74,7 +74,8 @@ window.elementorFrontendConfig={"environmentMode":{"edit":false,"wpPreview":fals
 <script src="assets/js/jquery-numerator.min.js" defer></script>
 <script src="assets/js/testimonials.js" defer></script>
 <script src="assets/js/progress-bar.js" defer></script>
-<script src="assets/js/brands.js" defer></script>`;
+<script src="assets/js/brands.js" defer></script>
+<script src="assets/js/blog.js" defer></script>`;
 
 const ASSET_PROFILES = {
   home: {
